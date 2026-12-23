@@ -73,11 +73,6 @@ def drone_detail(request: Request, drone_id: str):
 
 
 # ----- 유지보수 -----
-@router.get("/maintenance/request/{event_id}")
-def maintenance_request(request: Request, event_id: int):
-    return _page(request, "maintenance/request.html", "request", event_id)
-
-
 @router.get("/maintenance/{maint_id}")
 def maintenance_work(request: Request, maint_id: int):
     return _page(request, "maintenance/work.html", "work", maint_id)

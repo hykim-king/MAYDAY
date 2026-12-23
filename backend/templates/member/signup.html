@@ -3,14 +3,13 @@
 {% block scripts %}
 <script>
 /* 회원가입 (TB_MEMBER: MEMBER_ID, MEMBER_NAME, PASSWORD_HASH, EMAIL, ROLE_CD=USER) */
-const TAKEN_IDS=['admin01','admin02','user01','user02'];   // 예시: 이미 있는 아이디
 let signupDone=false,idChecked='';
 function pageView(){
  const clouds=`<span class="cloud" style="width:220px;height:60px;left:6%;top:10%"></span><span class="cloud" style="width:150px;height:44px;right:10%;top:18%"></span><span class="cloud" style="width:260px;height:70px;right:4%;bottom:8%"></span><span class="cloud" style="width:120px;height:36px;left:10%;bottom:16%"></span>`;
  if(signupDone) return {b:`<div class="login-page">${clouds}<div class="login-wrap"><div class="login-bots"><span class="bob">${bot(DRONES[2],120,'happy')}</span></div>
   <div class="login" style="text-align:center"><h1>환영해요!</h1><p class="muted">가입이 끝났어요. 이제 로그인해서 드론을 만나 보세요.</p>
   <div class="tip" style="text-align:left;margin:0 0 20px">${kv([['아이디',esc(idChecked)],['권한','사용자 (USER)']])}</div>
-  <button class="btn" onclick="go('login')">로그인하러 가기</button></div></div></div>`};
+  <button class="btn" onclick="signupDone=false;idChecked='';go('login')">로그인하러 가기</button></div></div></div>`};
  return {b:`<div class="login-page">${clouds}<div class="login-wrap" style="max-width:480px"><div class="login-bots"><span class="bob" style="animation-delay:.3s">${bot(DRONES[0],72)}</span><span class="bob">${bot(DRONES[1],96)}</span><span class="bob" style="animation-delay:.6s">${bot(DRONES[2],72)}</span></div>
  <form class="login signup" onsubmit="event.preventDefault();submitSignup()" novalidate>
   <h1>회원가입</h1><p class="muted">드론 친구들과 함께할 계정을 만들어요</p>
@@ -29,7 +28,7 @@ function pageView(){
  </form></div></div>`}}
 function checkId(){const id=val('su_id');
  if(!/^[a-z0-9]{4,20}$/.test(id)){idChecked='';return setMsg('m_id','영문 소문자와 숫자로 4~20자를 입력해 주세요');}
- if(TAKEN_IDS.includes(id)){idChecked='';return setMsg('m_id','이미 쓰고 있는 아이디예요');}
+ if(MEMBERS.some(m=>m.member_id===id)){idChecked='';return setMsg('m_id','이미 쓰고 있는 아이디예요');}
  idChecked=id;setMsg('m_id','쓸 수 있는 아이디예요!',true);}
 function pwStrength(){const pw=document.getElementById('su_pw').value;
  const score=(pw.length>=8)+(/[a-zA-Z]/.test(pw)&&/\d/.test(pw))+(/[^a-zA-Z0-9]/.test(pw)||pw.length>=12);
@@ -47,6 +46,7 @@ function submitSignup(){let ok=true,first=null;const bad=(f,m,t)=>{setMsg(m,t);o
  if(pw.length<8||!/[a-zA-Z]/.test(pw)||!/\d/.test(pw))bad('su_pw','m_pw','영문과 숫자를 섞어 8자 이상 입력해 주세요');
  if(!pwMatch())bad('su_pw2','m_pw2','비밀번호 확인이 맞지 않아요');
  if(!ok){document.getElementById(first).focus();return;}
+ MEMBERS.push({member_id:idChecked,member_name:val('su_name'),email:val('su_email'),role_cd:'USER'});store.save('members',MEMBERS);   // TB_MEMBER INSERT 흉내
  signupDone=true;render();window.scrollTo(0,0);}
 </script>
 {% endblock %}

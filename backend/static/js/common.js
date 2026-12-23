@@ -7,10 +7,10 @@
  * ===================================================================== */
 
 /* ===== 화면 이름 (화면 흐름도 기준) ===== */
-const names={login:'로그인',signup:'회원가입',dashboard:'대시보드',events:'이상탐지 내역',event:'이상 상세 조회',flights:'비행 기록',report:'비행 상세 리포트',drones:'드론 관리',drone:'드론 상세 정보',request:'유지보수 요청',work:'유지보수 상세 및 처리',members:'회원 관리'};
+const names={login:'로그인',signup:'회원가입',dashboard:'대시보드',events:'이상탐지 내역',event:'이상 상세 조회',flights:'비행 기록',report:'비행 상세 리포트',drones:'드론 관리',drone:'드론 상세 정보',work:'유지보수 상세 및 처리',members:'회원관리'};
 const menus=['dashboard','events','flights','drones','members'];
 const ADMIN_PAGES=['members'];   // 관리자(ROLE_CD=ADMIN)에게만 메뉴를 보여 줄 화면
-const parent={event:'events',request:'events',report:'flights',drone:'drones',work:'drones'};
+const parent={event:'events',report:'flights',drone:'drones',work:'drones'};
 const BARE_PAGES=['dashboard','login','signup'];   // 왼쪽 메뉴 없이 그리는 화면
 
 /* ===== 화면 이름 → URL (backend/routers/view_router.py 와 맞춤) ===== */
@@ -18,7 +18,7 @@ const ROUTES={login:'/login',signup:'/signup',dashboard:'/',
  events:'/events',event:id=>`/events/${id}`,
  flights:'/flights',report:id=>`/flights/${id}`,
  drones:'/drones',drone:id=>`/drones/${id}`,
- request:id=>`/maintenance/request/${id}`,work:id=>`/maintenance/${id}`,
+ work:id=>`/maintenance/${id}`,
  members:'/members'};
 
 /* 화면 이동. msg 를 주면 다음 화면 위쪽에 안내 문구로 보여 준다. */
@@ -36,14 +36,15 @@ const store={
  save(k,v){sessionStorage.setItem('mayday_'+k,JSON.stringify(v))}};
 
 /* ===== 예시 데이터: 최종 ERD 컬럼 이름 그대로 (소문자) ===== */
-const ME={member_id:'admin01',member_name:'관리자1',role_cd:'ADMIN'};   // TB_MEMBER: 로그인한 사람 (로그인 기능 전 임시)
+const MEMBERS=store.load('members',[   // TB_MEMBER (PASSWORD_HASH 는 화면에 안 보임)
+ {member_id:'admin01',member_name:'관리자1',email:'admin01@example.com',role_cd:'ADMIN'},
+ {member_id:'admin02',member_name:'관리자2',email:'admin02@example.com',role_cd:'ADMIN'},
+ {member_id:'user01',member_name:'사용자1',email:'user01@example.com',role_cd:'USER'},
+ {member_id:'user02',member_name:'사용자2',email:'user02@example.com',role_cd:'USER'}]);
+/* 로그인한 사람 (로그인 기능 전 임시: 로그인 화면에서 고른 회원을 sessionStorage 에 둔다) */
+const ME=MEMBERS.find(m=>m.member_id===store.load('me','admin01'))||MEMBERS[0];
 const isAdmin=()=>ME.role_cd==='ADMIN';
-const MEMBERS=[   // TB_MEMBER (PASSWORD_HASH 는 화면에 안 보임)
- {member_id:'admin01',member_name:'관리자1',email:'admin01@mayday.kr',role_cd:'ADMIN'},
- {member_id:'admin02',member_name:'관리자2',email:'admin02@mayday.kr',role_cd:'ADMIN'},
- {member_id:'user01',member_name:'사용자1',email:'user01@mayday.kr',role_cd:'USER'},
- {member_id:'user02',member_name:'사용자2',email:'user02@mayday.kr',role_cd:'USER'}];
-const ROLE={ADMIN:['관리자','purple'],USER:['사용자','blue']};
+const roleName=r=>r==='ADMIN'?'관리자':'사용자';
 const DRONES=store.load('drones',[   // TB_DRONE (+ 캐릭터 색은 화면용)
  {drone_id:'DR-01',drone_name:'시미',model_name:'ArduCopter 쿼드콥터',purpose:'센서 고장 주입 실험',use_yn:'Y',reg_dt:'2026-12-01',color:'#4A2FA8',bg:'#EEE7FF',face:'#C9B8FF'},
  {drone_id:'DR-02',drone_name:'쿼디',model_name:'ArduCopter 쿼드콥터',purpose:'경로 비행 테스트',use_yn:'Y',reg_dt:'2026-12-01',color:'#1F4FB8',bg:'#E0EEFF',face:'#A9CCFF'},
@@ -82,7 +83,7 @@ function bot(d,w=132,mood='happy',xy=''){const k=d.color;const mouth={happy:`<pa
  return `<svg ${xy} width="${w}" height="${Math.round(w*96/132)}" viewBox="0 0 132 96" fill="none" aria-hidden="true"><ellipse cx="24" cy="14" rx="20" ry="5" fill="#fff" stroke="${k}" stroke-width="2.5"/><ellipse cx="108" cy="14" rx="20" ry="5" fill="#fff" stroke="${k}" stroke-width="2.5"/><path d="M24 19v8M108 19v8M24 27l20 16M108 27l-20 16" stroke="${k}" stroke-width="3" stroke-linecap="round"/><rect x="36" y="34" width="60" height="46" rx="22" fill="${d.face}" stroke="${k}" stroke-width="3"/><circle cx="54" cy="56" r="4.5" fill="${k}"/><circle cx="78" cy="56" r="4.5" fill="${k}"/><circle cx="55.5" cy="54.5" r="1.4" fill="#fff"/><circle cx="79.5" cy="54.5" r="1.4" fill="#fff"/><ellipse cx="46" cy="65" rx="4.5" ry="3" fill="#FF9DB5" opacity=".8"/><ellipse cx="86" cy="65" rx="4.5" ry="3" fill="#FF9DB5" opacity=".8"/>${mouth}</svg>`}
 
 /* ===== 아이콘 ===== */
-const ICON={dashboard:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',monitor:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l7-7M16 5h3v3"/>',flights:'<path d="M4 20L10 12 15 14 20 4"/><circle cx="4" cy="20" r="2"/><circle cx="20" cy="4" r="2"/>',events:'<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17v.5"/>',maintenance:'<path d="M15 4a5 5 0 0 0-6 6L3 16a3 3 0 0 0 4 4l6-6a5 5 0 0 0 6-6l-3 3-3-3z"/>',drones:'<rect x="8" y="10" width="8" height="7" rx="3"/><path d="M8 11L5 7M16 11l3-4M2 6h6M16 6h6"/>',report:'<path d="M5 20V11M12 20V4M19 20V8"/>',alt:'<path d="M12 20V4M7 9l5-5 5 5"/>',speed:'<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/>',time:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',score:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',members:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 6 4.8"/>'};
+const ICON={dashboard:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',monitor:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l7-7M16 5h3v3"/>',flights:'<path d="M4 20L10 12 15 14 20 4"/><circle cx="4" cy="20" r="2"/><circle cx="20" cy="4" r="2"/>',events:'<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17v.5"/>',maintenance:'<path d="M15 4a5 5 0 0 0-6 6L3 16a3 3 0 0 0 4 4l6-6a5 5 0 0 0 6-6l-3 3-3-3z"/>',drones:'<rect x="8" y="10" width="8" height="7" rx="3"/><path d="M8 11L5 7M16 11l3-4M2 6h6M16 6h6"/>',report:'<path d="M5 20V11M12 20V4M19 20V8"/>',alt:'<path d="M12 20V4M7 9l5-5 5 5"/>',speed:'<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/>',time:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',score:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',members:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 14a6 6 0 0 1 3 6"/>'};
 const icon=(k,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]||ICON.report}</svg>`;
 const MICON=['alt','speed','time','score'];
 
@@ -151,9 +152,11 @@ function setMsg(id,text,ok=false){const el=document.getElementById(id);el.textCo
  * 각 페이지 템플릿이 정의한 pageView() 가 { b: 본문, desc: 설명, action: 오른쪽 위 버튼 } 을 돌려준다.
  * afterRender() 가 있으면 그린 뒤에 호출한다 (대시보드 캐러셀 등). */
 function render(){
+ if(ADMIN_PAGES.includes(PAGE)&&!isAdmin()){location.replace(ROUTES.dashboard);return;}   // 관리자 화면은 관리자만
  const bare=BARE_PAGES.includes(PAGE);
  document.body.classList.toggle('bare',bare);
  document.getElementById('brand').innerHTML=`${bot(BLUE,40)}<b>MAYDAY</b>`;
+ document.getElementById('whoName').textContent=`${ME.member_id} · ${ME.member_name}`;document.getElementById('whoRole').textContent=roleName(ME.role_cd);
  const cur=parent[PAGE]||PAGE;
  document.getElementById('nav').innerHTML=menus.filter(p=>!ADMIN_PAGES.includes(p)||isAdmin()).map(p=>`<button class="${cur===p?'active':''}" ${cur===p?'aria-current="page"':''} onclick="go('${p}')">${icon(p)}${names[p]}</button>`).join('');
  const {b='',desc='',action=''}=pageView();

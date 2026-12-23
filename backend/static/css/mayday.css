@@ -181,7 +181,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#F0F5
 .car-btn{position:absolute;top:calc(50% - 8px);transform:translateY(-50%);z-index:2;width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--pri);font-size:26px;line-height:1;box-shadow:0 4px 12px rgba(43,91,215,.15)}
 .car-btn.prev{left:-24px}.car-btn.next{right:-24px}
 .car-btn:disabled{opacity:0;pointer-events:none}
-.car-foot{display:flex;justify-content:center;align-items:center;gap:12px;margin:2px 0 24px}
+.car-foot{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;margin:2px 0 24px}
 .car-dots{display:flex;gap:6px}.car-dots i{width:8px;height:8px;border-radius:999px;background:#C9D8F2;transition:width .2s}
 .car-dots i.on{width:22px;background:var(--pri)}.car-dots i.plus{background:transparent;border:2px dashed #C9D8F2;width:8px}.car-dots i.plus.on{width:8px;border-color:var(--pri)}
 .add-grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:start}
