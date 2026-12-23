@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}드론 관리{% endblock %}
+{% block scripts %}
+<script>
+addOpen=new URLSearchParams(location.search).has('add');   // 대시보드 '새 드론 추가'에서 오면 폼을 열어 둔다
+function pageView(){const live=DRONES.filter(x=>x.use_yn==='Y'),pal=nextPalette(),nid=nextDroneId();
+ return {desc:'등록된 드론을 보고 새 드론을 추가해요',
+  action:addOpen?'':act('＋ 드론 추가','addOpen=true;flash=\'\';render()'),
+  b:flashBox(DRONES[DRONES.length-1])
+  +(addOpen?card('새 드론 추가',`<div class="add-grid"><div class="add-preview" style="background:${pal.bg}"><span class="bob">${bot(pal,130)}</span><b class="cute" id="pv_name" style="color:${pal.color}">새 드론</b><small>${nid} · 번호는 자동으로 붙어요</small></div>
+   <form onsubmit="event.preventDefault();addDrone()" novalidate>
+    <div class="form-row"><label>드론 ID</label><div class="readonly">${nid} <span class="muted" style="margin-left:8px">(자동 · 시퀀스)</span></div></div>
+    <div class="form-row"><label for="ad_name">드론명 <span class="muted">(필수)</span></label><input id="ad_name" maxlength="100" placeholder="예: 토리" oninput="document.getElementById('pv_name').textContent=this.value.trim()||'새 드론'"><p class="field-msg" id="m_ad_name"></p></div>
+    <div class="form-row"><label for="ad_model">기종 <span class="muted">(필수)</span></label><input id="ad_model" list="modelList" maxlength="100" placeholder="목록에서 고르거나 직접 입력"><datalist id="modelList"><option>ArduCopter 쿼드콥터</option><option>ArduCopter 헥사콥터</option><option>PX4 쿼드콥터</option></datalist><p class="field-msg" id="m_ad_model"></p></div>
+    <div class="form-row"><label for="ad_purpose">용도</label><input id="ad_purpose" maxlength="100" placeholder="예: 야간 비행 테스트"></div>
+    <div class="form-row"><label>사용 여부</label><div class="radio-row"><label><input type="radio" name="ad_use" value="Y" checked><span>사용</span></label><label><input type="radio" name="ad_use" value="N"><span>사용 안 함</span></label></div></div>
+    <div class="filters" style="margin:6px 0 0"><button class="btn" type="submit">추가하기 (시안)</button>${act('취소','addOpen=false;render()',true)}</div>
+   </form></div>`,'TB_DRONE'):'')
+  +metrics([['등록 드론',DRONES.length+'대'],['사용 중',live.length+'대'],['사용 안 함',DRONES.filter(x=>x.use_yn==='N').length+'대'],['유지보수 요청',MAINT.length+'건']])
+  +card('드론 목록',`<div class="filters"><input placeholder="🔍 드론 ID 또는 이름">${select('사용 여부 전체','사용','사용 안 함')}</div>`
+   +table(['드론 ID','드론명','기종','용도','사용','비행','유지보수 요청','등록일',''],DRONES.map(x=>[droneCell(x.drone_id,x.drone_id),esc(x.drone_name),esc(x.model_name),esc(x.purpose),x.use_yn==='Y'?'사용':tag('사용 안 함','gray'),FLIGHTS.filter(f=>f.drone_id===x.drone_id).length+'회',MAINT.filter(m=>m.drone_id===x.drone_id).length+'건',x.reg_dt,'상세 ›']),i=>`go('drone','${DRONES[i].drone_id}')`),'TB_DRONE')};}
+
+/* 드론 추가 (TB_DRONE INSERT 흉내 → 나중에 Fetch API POST 로 바꿀 부분) */
+function addDrone(){const name=val('ad_name'),model=val('ad_model'),purpose=val('ad_purpose');let first=null;
+ if(!name){setMsg('m_ad_name','드론 이름을 입력해 주세요');first=first||'ad_name'}else setMsg('m_ad_name','');
+ if(!model){setMsg('m_ad_model','기종을 입력해 주세요');first=first||'ad_model'}else setMsg('m_ad_model','');
+ if(first){document.getElementById(first).focus();return;}
+ const use=document.querySelector('input[name=ad_use]:checked').value,id=nextDroneId();
+ DRONES.push({drone_id:id,drone_name:name,model_name:model,purpose:purpose||'—',use_yn:use,reg_dt:nowStr().slice(0,10),...nextPalette()});
+ store.save('drones',DRONES);
+ addOpen=false;flash=`${id} ${name} 드론을 추가했어요.`+(use==='Y'?' 메인 화면에서 카드를 옆으로 넘겨 볼 수 있어요.':' 사용 안 함이라 메인 화면에는 안 보여요.');
+ render();}
+</script>
+{% endblock %}

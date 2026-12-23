@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}비행 기록{% endblock %}
+{% block scripts %}
+<script>
+function pageView(){return {desc:'저장된 비행 기록을 찾고 리포트로 이동해요',
+ b:card('비행 목록',`<div class="filters"><input placeholder="🔍 비행 ID 또는 비행명">${select('전체 드론',...DRONES.map(x=>x.drone_id+' '+x.drone_name))}${select('전체 이상 여부','이상 있음','이상 없음')}${select('전체 기간','오늘','최근 7일')}</div>`+flightTable(FLIGHTS)+`<p class="muted" style="margin:12px 0 0">'분석 완료'는 TB_ANOMALY_SCORE에 그 비행의 점수가 있는지로 정해요.</p>`,'TB_FLIGHT')};}
+</script>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}이상 상세 조회{% endblock %}
+{% block scripts %}
+<script>
+function pageView(){const e=eventOf(PAGE_ID)||EVENTS[0],f=flightOf(e.flight_id),did=f.drone_id,reqs=MAINT.filter(m=>m.event_id===e.event_id);
+ return {desc:`이벤트 ${e.event_id} · ${e.flight_id} · ${TYPES[e.type_cd]} 이상`,
+  action:reqs.length?act('📋 요청 보기',`go('work',${reqs[0].maint_id})`,true):act('🔧 유지보수 요청',`go('request',${e.event_id})`),
+  b:metrics([['발생 구간',`${mmss(e.start_sec)}–${mmss(e.end_sec)}`],['최대 점수',e.max_score.toFixed(1)],['이상 유형',TYPES[e.type_cd]],['등급',levelTag(e.level)]])
+  +grid('wide',card('이상 발생 전후의 센서값',chart('sensor')+`<p class="muted">관련 센서 <code>${e.sensor_column}</code>의 정상 구간과 이상 구간을 비교해요</p>`+table(['센서 컬럼','정상 구간 평균','이상 구간 평균'],SENSOR_CMP[e.sensor_column]||[]),'TB_FLIGHT_DATA'),
+    card('이벤트 정보',kv([['비행',`${e.flight_id} · ${f.flight_name}`],['드론',droneCell(did,did)],['관련 센서',`<code>${e.sensor_column}</code>`],['샘플 수',e.sample_cnt+'개 (1초 단위)'],['대표 위치',`${e.latitude.toFixed(4)}, ${e.longitude.toFixed(4)}`],['등록일',e.reg_dt]])+act('비행 리포트',`go('report','${e.flight_id}')`,true),'TB_ANOMALY_EVENT'))
+  +grid('g2',card('권장 점검 사항',`<div class="alert info" style="margin-top:0">${bot(droneOf(did),48,'sad')}<span>${CHECKS[e.sensor_column].check_item}</span></div><p class="muted">관련 센서(${e.sensor_column})로 찾은 점검 항목이에요</p>`,'TB_CHECK_TYPE'),
+    card('유지보수 요청',reqs.length?maintTable(reqs):`<p class="muted">아직 이 이상으로 들어온 요청이 없어요.</p>${act('🔧 유지보수 요청',`go('request',${e.event_id})`)}`,'TB_MAINTENANCE'))
+  +card('이상 발생 위치',map(),'LATITUDE · LONGITUDE')};}
+</script>
+{% endblock %}

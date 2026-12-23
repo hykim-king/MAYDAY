@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}이상탐지 내역{% endblock %}
+{% block scripts %}
+<script>
+function pageView(){const dg=EVENTS.filter(e=>e.level==='DANGER').length;
+ return {desc:'모든 비행에서 찾은 이상 이벤트예요',
+  b:metrics([['전체 이상',EVENTS.length+'건'],['위험',dg+'건'],['주의',(EVENTS.length-dg)+'건'],['이상 있는 비행',new Set(EVENTS.map(e=>e.flight_id)).size+'회']])
+  +card('이상 이벤트 목록',`<div class="filters"><input placeholder="🔍 비행 또는 이벤트 ID">${select('전체 유형',...Object.values(TYPES))}${select('전체 등급','위험','주의')}${select('전체 관련 센서',...Object.keys(CHECKS))}</div>`+eventTable(EVENTS),'TB_ANOMALY_EVENT · TB_ANOMALY_TYPE')};}
+</script>
+{% endblock %}

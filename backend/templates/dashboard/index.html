@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}대시보드{% endblock %}
+{% block scripts %}
+<script>
+let dashSelected=0,dashScroll=0;
+function pageView(){
+ const live=DRONES.filter(x=>x.use_yn==='Y');if(dashSelected>=live.length)dashSelected=0;
+ const d=live[dashSelected],evCnt=x=>EVENTS.filter(e=>flightOf(e.flight_id).drone_id===x.drone_id).length;
+ const info=x=>{const fl=FLIGHTS.filter(f=>f.drone_id===x.drone_id);return {flights:fl.length+'회',last:fl[0]?fl[0].flight_id:'—',reqs:MAINT.filter(m=>m.drone_id===x.drone_id).length+'건'}};
+ const actions=[['events','이상탐지 내역','이상 이벤트와 관련 센서, 권장 점검 보기','#EEE8FB','#5138A6',"go('events')"],['report','비행 기록','비행 목록과 상세 리포트 확인하기','#DEF4EB','#21775C',"go('flights')"],['drones','드론 관리','드론 정보와 비행·유지보수 요청 보기','#FCEBDD','#A35524',`go('drone','${d.drone_id}')`]];
+ return {b:`<div class="dash-header"><div class="dash-logo">${bot(BLUE,40)}MAYDAY</div><div class="dash-header-links"><button onclick="go('drones')">드론 관리</button><button onclick="go('flights')">비행 기록</button><button onclick="go('events')">이상탐지 내역</button>${isAdmin()?`<button onclick="go('members')">회원 관리</button>`:''}<span>${ME.member_id} · ${ME.role_cd==='ADMIN'?'관리자':'사용자'}</span><button onclick="go('login')">로그아웃</button></div></div>
+ <div class="dash-shell"><div class="dash-step"><span class="dash-num">1</span> 드론 고르기 <span style="color:#9AA8BA;font-size:22px">→</span><span class="dash-num dim">2</span> 할 일 고르기</div>
+ <h1 class="dash-title">오늘은 어떤 드론을 볼까요?</h1>
+ <div class="dash-intro"><p>카드를 옆으로 끌면 다른 드론도 볼 수 있어요. 하나를 고르면 아래에서 할 일을 고를 수 있어요　<span class="dash-pill white" style="padding:3px 9px">예시 데이터</span></p><div class="dash-counts"><span class="dash-pill white">사용 중 드론 ${live.length}대</span><span class="dash-pill white">유지보수 요청 ${MAINT.length}건</span></div></div>
+ <div class="carousel">
+  <button type="button" class="car-btn prev" id="carPrev" aria-label="이전 드론 보기" onclick="slide(-1)">‹</button>
+  <div class="dash-cards" id="droneTrack" tabindex="0" role="group" aria-label="드론 목록 (옆으로 끌거나 화살표로 넘겨 보세요)">${live.map((x,i)=>{const n=info(x);return `<button type="button" aria-pressed="${i===dashSelected}" class="dash-drone ${i===dashSelected?'selected':''}" style="--accent:${x.color}" onclick="dashSelected=${i};render()"><div class="dash-card-top"><span class="dash-pill" style="padding:4px 9px">${x.purpose==='—'?'용도 미정':esc(x.purpose)}</span><span class="dash-radio"><i></i>${i===dashSelected?'선택됨':'선택하기'}</span></div><div class="dash-face" style="background:${x.bg}"><span class="${i===dashSelected?'bob':''}">${bot(x,132,moodOf(x))}</span></div><h3 style="color:${x.color}">${esc(x.drone_name)}</h3><p>${esc(x.model_name)} · ${x.drone_id}</p><div class="dash-stats"><div><small>비행</small><b>${n.flights}</b></div><div><small>최근 비행</small><b>${n.last}</b></div><div><small>유지보수 요청</small><b>${n.reqs}</b></div></div></button>`}).join('')}<button type="button" class="dash-drone add-card" onclick="location.href='/drones?add=1'"><span class="add-plus">＋</span><b class="cute">새 드론 추가</b><small>드론 관리에서 등록해요</small></button></div>
+  <button type="button" class="car-btn next" id="carNext" aria-label="다음 드론 보기" onclick="slide(1)">›</button>
+ </div>
+ <div class="car-foot"><span class="car-dots" id="carDots">${live.map(()=>'<i></i>').join('')}<i class="plus"></i></span><span class="muted" id="carPos"></span></div>
+ <section class="dash-work"><div class="dash-work-head"><span class="dash-num">2</span><h2><span style="color:${d.color}">${d.drone_name}</span>(으)로 무엇을 할까요?</h2></div>
+ <div class="dash-work-note"><span style="background:${d.bg};border-radius:12px;display:inline-flex;padding:2px 4px">${bot(d,44,moodOf(d))}</span>${d.purpose==='—'?'용도가 아직 없는':esc(d.purpose)} 드론이에요. 비행 ${info(d).flights}, 이상 이벤트 ${evCnt(d)}건, 유지보수 요청 ${info(d).reqs}이 있어요.</div>
+ <div class="dash-actions">${actions.map(([ic,title,desc,bg,ink,code])=>`<button class="dash-action" style="--bg2:${bg};--ink2:${ink}" onclick="${code}"><span class="dash-action-icon">${icon(ic,25)}</span><b>${title}</b><p>${desc}</p></button>`).join('')}</div></section></div>`}}
+
+/* 카드 넘기기 (마우스로 끌기 · 화살표 · 키보드 · 터치) */
+function carStep(t){const c=t.children[0];return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(t).columnGap||20):1}
+function slide(dir){const t=document.getElementById('droneTrack');t.scrollBy({left:dir*carStep(t),behavior:'smooth'})}
+function carUpdate(){const t=document.getElementById('droneTrack');if(!t)return;const step=carStep(t),total=t.children.length,
+ first=Math.round(t.scrollLeft/step),shown=Math.max(1,Math.round((t.clientWidth+1)/step)),last=Math.min(total,first+shown);
+ document.getElementById('carPos').textContent=`${first+1}–${last} / ${total}`;
+ [...document.getElementById('carDots').children].forEach((d,i)=>d.classList.toggle('on',i>=first&&i<last));
+ document.getElementById('carPrev').disabled=t.scrollLeft<4;document.getElementById('carNext').disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;}
+function afterRender(){const t=document.getElementById('droneTrack');if(!t)return;
+ t.scrollLeft=dashScroll;carUpdate();
+ t.addEventListener('scroll',()=>{dashScroll=t.scrollLeft;carUpdate()});
+ t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();slide(1)}if(e.key==='ArrowLeft'){e.preventDefault();slide(-1)}});
+ let down=false,startX=0,startLeft=0,moved=0;
+ t.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=0;startX=e.clientX;startLeft=t.scrollLeft;});
+ t.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-startX;moved=Math.max(moved,Math.abs(dx));if(moved>5){t.classList.add('dragging');t.scrollLeft=startLeft-dx;}});
+ const end=()=>{if(!down)return;down=false;if(t.classList.contains('dragging')){t.classList.remove('dragging');const step=carStep(t);t.scrollTo({left:Math.round(t.scrollLeft/step)*step,behavior:'smooth'});}};
+ t.addEventListener('pointerup',end);t.addEventListener('pointerleave',end);
+ t.addEventListener('click',e=>{if(moved>5){e.preventDefault();e.stopPropagation();moved=0;}},true);   // 끌기 끝에 카드가 눌리지 않게
+}
+window.addEventListener('resize',carUpdate);
+</script>
+{% endblock %}

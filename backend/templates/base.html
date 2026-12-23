@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}MAYDAY{% endblock %} · MAYDAY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/mayday.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+<aside>
+  <div class="brand" id="brand"></div><small class="sub">DRONE OPERATIONS</small>
+  <nav id="nav" aria-label="주 메뉴"></nav>
+  <div class="aside-foot">화면 설계 시안 · 11개 화면 · 최종 ERD 기준<button class="btn secondary" onclick="go('login')">로그인 화면</button></div>
+</aside>
+<main>
+  <header class="top-bar"><b>드론 이상탐지 및 유지보수 시스템</b><div class="chips"><span class="chip purple">admin01 · 관리자1</span><span class="chip blue">관리자</span></div></header>
+  <div class="content" id="app"></div>
+</main>
+
+<script>
+  /* 서버(view_router)가 넘겨준 화면 이름과 ID */
+  const PAGE = {{ page|tojson }};
+  const PAGE_ID = {{ page_id|default(none)|tojson }};
+</script>
+<script src="{{ url_for('static', path='js/common.js') }}"></script>
+{% block scripts %}{% endblock %}
+<script>render();</script>
+</body>
+</html>

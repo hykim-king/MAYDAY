@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}드론 상세 정보{% endblock %}
+{% block scripts %}
+<script>
+function pageView(){const d=droneOf(PAGE_ID),fl=FLIGHTS.filter(f=>f.drone_id===d.drone_id),evs=EVENTS.filter(e=>fl.some(f=>f.flight_id===e.flight_id)),ms=MAINT.filter(m=>m.drone_id===d.drone_id);
+ return {desc:`${d.drone_id||''} · ${d.drone_name||'없는 드론'}`,action:act('비행 기록 보기',"go('flights')"),
+  b:flashBox(d)+metrics([['비행 횟수',fl.length+'회'],['이상 이벤트',evs.length+'건'],['유지보수 요청',ms.length+'건'],['총 비행 시간',mmss(fl.reduce((s,f)=>s+f.duration_sec,0))]])
+  +grid('g2',card('기본 정보',`<div class="state-box" style="background:${d.bg};justify-content:center;margin-bottom:6px">${bot(d,110,moodOf(d))}</div>`+kv([['드론명',d.drone_name],['기종',d.model_name],['용도',d.purpose],['사용 여부',d.use_yn==='Y'?'사용':'사용 안 함'],['등록일',d.reg_dt]]),'TB_DRONE'),
+    card('유지보수 요청',ms.length?maintTable(ms):'<p class="muted">요청이 없어요.</p>','TB_MAINTENANCE'))
+  +card('이 드론의 비행 기록',fl.length?flightTable(fl):'<p class="muted">비행 기록이 없어요.</p>','TB_FLIGHT')};}
+</script>
+{% endblock %}

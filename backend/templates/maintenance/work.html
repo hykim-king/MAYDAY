@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}유지보수 상세 및 처리{% endblock %}
+{% block scripts %}
+<script>
+function pageView(){const m=MAINT.find(x=>x.maint_id===PAGE_ID)||MAINT[0],d=droneOf(m.drone_id),e=m.event_id?eventOf(m.event_id):null,others=MAINT.filter(x=>x.drone_id===d.drone_id&&x.maint_id!==m.maint_id);
+ const reasonBox=editing?`<div class="form-row"><label for="editReason">요청 사유 <span class="muted">(300자까지)</span></label><textarea id="editReason" maxlength="300" style="height:120px">${esc(m.req_reason)}</textarea><p class="field-msg" id="editMsg" aria-live="polite"></p></div>
+    <div class="filters" style="margin:0">${act('저장',`saveReason(${m.maint_id})`)}${act('취소','editing=false;render()',true)}</div>`
+   :`<div class="tip" style="margin-top:0"><b>요청 사유</b><p>${esc(m.req_reason)}</p></div>
+    ${confirmDel?`<div class="alert" style="margin-bottom:0"><span>이 요청을 삭제할까요? 삭제하면 되돌릴 수 없어요.</span><span style="margin-left:auto;display:flex;gap:8px">${act('삭제',`deleteReq(${m.maint_id})`)}${act('아니요','confirmDel=false;render()',true)}</span></div>`
+    :`<div class="filters" style="margin:14px 0 0">${act('✏️ 요청 사유 수정',"editing=true;flash='';render()")}${act('🗑 요청 삭제',"confirmDel=true;flash='';render()",true)}</div>`}`;
+ return {desc:`요청 ${m.maint_id} · ${d.drone_name}(${d.drone_id})`,
+  b:flashBox(d)
+  +grid('wide',card('요청 처리',`<div class="state-box" style="background:${d.bg};margin-bottom:14px">${bot(d,90,'happy')}<div><div class="muted">${d.drone_id} · ${d.model_name}</div><div class="cute" style="font-size:24px;color:${d.color}">${d.drone_name}의 점검 요청</div></div></div>${reasonBox}`,'TB_MAINTENANCE'),
+   card('요청 정보',kv([['요청 ID',m.maint_id],['드론',droneCell(d.drone_id,`${d.drone_id} · ${d.drone_name}`)],['용도',d.purpose],['이상 이벤트',e?`${e.event_id} · ${TYPES[e.type_cd]}`:'없음 (직접 요청)'],['등록일',m.reg_dt]])+`<div style="margin-top:12px">${act('드론 상세 보기',`go('drone','${d.drone_id}')`,true)}</div>`,'TB_MAINTENANCE · TB_DRONE'))
+  +grid('g2',card('연결된 이상 정보',e?kv([['발생',`${e.flight_id} · ${mmss(e.start_sec)}~${mmss(e.end_sec)}`],['최대 점수',e.max_score.toFixed(1)],['등급',levelTag(e.level)],['관련 센서',`<code>${e.sensor_column}</code>`]])+`<div class="tip"><b>권장 점검</b><p>${CHECKS[e.sensor_column].check_item}</p></div><div style="margin-top:12px">${act('이상 상세',`go('event',${e.event_id})`,true)}</div>`:'<p class="muted">이상 이벤트 없이 직접 들어온 요청이에요.</p>','TB_ANOMALY_EVENT · TB_CHECK_TYPE'),
+    card(`${d.drone_name}의 다른 요청`,others.length?maintTable(others):'<p class="muted">다른 요청이 없어요.</p>','TB_MAINTENANCE'))};}
+
+/* 요청 사유 수정 / 삭제 (UPDATE · DELETE 흉내 → 나중에 Fetch API PUT · DELETE 로 바꿀 부분) */
+function saveReason(id){const box=document.getElementById('editReason'),t=box.value.trim();
+ if(!t){setMsg('editMsg','요청 사유를 입력해 주세요');box.focus();return;}
+ MAINT.find(m=>m.maint_id===id).req_reason=t;store.save('maint',MAINT);editing=false;flash='요청 사유를 수정했어요';render();}
+function deleteReq(id){const i=MAINT.findIndex(m=>m.maint_id===id),did=MAINT[i].drone_id;MAINT.splice(i,1);store.save('maint',MAINT);
+ go('drone',did,`${id}번 요청을 삭제했어요.`);}
+</script>
+{% endblock %}

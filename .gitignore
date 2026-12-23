@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# MAYDAY
+.env.*
+!.env.example
+node_modules/
+frontend/dist/
+/data/*
+!/data/.gitkeep
+/models/*
+!/models/.gitkeep
+*.joblib
+*.pkl
+wallet/
+Wallet_*.zip
+.DS_Store
+.vscode/
+.idea/

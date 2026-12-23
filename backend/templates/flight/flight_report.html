@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}비행 상세 리포트{% endblock %}
+{% block scripts %}
+<script>
+function pageView(){const f=flightOf(PAGE_ID)||FLIGHTS[0],evs=EVENTS.filter(e=>e.flight_id===f.flight_id),d=droneOf(f.drone_id);
+ return {desc:`${f.flight_id} · ${f.flight_name} · ${d.drone_name}(${d.drone_id})`,
+  b:metrics([['비행 시간',mmss(f.duration_sec)],['이동 거리',f.total_dist_m.toLocaleString()+' m'],['최대 고도',f.max_alt_m+' m'],['이상 이벤트',f.anomaly_cnt+'건']])
+  +grid('wide',card('전체 비행 경로',map(),'TB_FLIGHT_DATA'),card('비행 정보',kv([['조종자',f.member_id],['시작',f.start_dt],['종료',f.end_dt],['평균 / 최대 속도',`${f.avg_speed_ms} / ${f.max_speed_ms} m/s`],['홈 위치',`${f.home_lat.toFixed(4)}, ${f.home_lon.toFixed(4)}`],['고장 주입 시작',f.fault_start_sec!=null?f.fault_start_sec+'초':'없음'],['최대 이상 점수',evs.length?Math.max(...evs.map(e=>e.max_score)).toFixed(1):'—']]),'TB_FLIGHT'))
+  +card('전체 이상 점수 및 이상 구간',chart(),'TB_ANOMALY_SCORE')+card('이상 이벤트',evs.length?eventTable(evs):'<p class="muted">이 비행에서는 이상이 없었어요.</p>','TB_ANOMALY_EVENT')
+  +grid('g2',card('비행 고도',chart('sensor'),'POS_RelHomeAlt'),card('자세 변화',chart('sensor'),'ATT_Roll · Pitch · Yaw'))};}
+</script>
+{% endblock %}

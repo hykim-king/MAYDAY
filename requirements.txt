@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+oracledb
+python-dotenv
+pandas
+numpy
+scikit-learn
+joblib
+python-multipart
+pytest
+httpx
+jupyter
+jinja2
