@@ -6,9 +6,9 @@
 from collections import deque
 
 from backend.core import fake_model  # TODO: ML 완성 후 ml.inference로 변경
-from backend.core.database import get_connection
 from backend.dao.anomaly_dao import AnomalyDao
 from backend.dto.anomaly_dto import AnomalyEvent, DetectionResult
+from database.connection import engine
 
 anomaly_dao = AnomalyDao()
 
@@ -35,13 +35,8 @@ class FlightDetector:
         self.window = deque(maxlen=WINDOW_SIZE)  # 가득 차면 가장 오래된 값이 빠진다.
         self.event: AnomalyEvent | None = None   # 진행 중인 이벤트
         self.event_id: int | None = None
-        with get_connection() as conn:
-            try:
-                anomaly_dao.delete_results(conn, flight_id, model_id)
-                conn.commit()
-            except Exception:
-                conn.rollback()
-                raise
+        with engine.begin() as conn:
+            anomaly_dao.delete_results(conn, flight_id, model_id)
 
     def process(self, sensor: dict) -> tuple[DetectionResult | None, dict | None]:
         """1초마다 호출한다. (판정 결과, 새로 시작된 이벤트)를 반환한다.
@@ -67,18 +62,17 @@ class FlightDetector:
         """점수와 이벤트를 함께 저장한다. 하나라도 실패하면 둘 다 취소한다 (FR-045)."""
         event_before = self.event.model_copy(deep=True) if self.event else None
         event_id_before = self.event_id
-        with get_connection() as conn:
-            try:
+        # commit은 with가 끝날 때 실행되므로, commit 실패도 잡도록 try를 with 바깥에 둔다.
+        try:
+            with engine.begin() as conn:
                 anomaly_dao.insert_score(conn, self.flight_id, self.model_id,
-                                        result.model_dump())
+                                         result.model_dump())
                 new_event = self._update_event(conn, sensor, result)
-                conn.commit()
-                return new_event
-            except Exception:
-                conn.rollback()
-                # 저장이 취소됐으므로 기억하던 이벤트도 저장 전으로 되돌린다.
-                self.event, self.event_id = event_before, event_id_before
-                raise
+            return new_event
+        except Exception:
+            # 저장이 취소됐으므로 기억하던 이벤트도 저장 전으로 되돌린다.
+            self.event, self.event_id = event_before, event_id_before
+            raise
 
     def _update_event(self, conn, sensor: dict, result: DetectionResult) -> dict | None:
         """같은 유형의 ANOMALY가 이어지면 이벤트 하나로 묶는다 (FR-046).

@@ -4,7 +4,7 @@ import logging
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.engine import URL
-from core.log_config import setup_logging
+from backend.core.log_config import setup_logging
 
 load_dotenv()
 
