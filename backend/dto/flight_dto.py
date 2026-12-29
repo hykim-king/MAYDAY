@@ -1,54 +1,57 @@
-"""flight dto: 명세 확정 후 구현."""
+"""비행 및 초당 비행 데이터 DTO."""
+
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field
+
+from pydantic import BaseModel
 
 
 class FlightBase(BaseModel):
     drone_id: int
-    flight_name: str 
-    start_dt: datetime 
-    end_dt: datetime 
-    duration_sec: float 
-    total_dist_m: float 
-    max_alt_m: float 
-    avg_speed_ms: float 
-    max_speed_ms: float 
-    home_lat: float 
-    home_lon: float 
-    fault_start_sec: int 
+    flight_name: str | None = None
+    start_dt: datetime | None = None
+    end_dt: datetime | None = None
+    duration_sec: float | None = None
+    total_dist_m: float | None = None
+    max_alt_m: float | None = None
+    avg_speed_ms: float | None = None
+    max_speed_ms: float | None = None
+    home_lat: float | None = None
+    home_lon: float | None = None
+    fault_start_sec: int | None = None
+
 
 class FlightDataBase(BaseModel):
     time_sec: int
 
     # 위치, 속도
-    pos_lat: float 
-    pos_lng: float 
-    pos_relhomealt: float 
-    gps_alt: float 
-    gps_spd: float 
-    gps_vz: float 
+    pos_lat: float | None = None
+    pos_lng: float | None = None
+    pos_relhomealt: float | None = None
+    gps_alt: float | None = None
+    gps_spd: float | None = None
+    gps_vz: float | None = None
 
     # 자세
-    att_roll: float 
-    att_pitch: float 
-    att_yaw: float 
+    att_roll: float | None = None
+    att_pitch: float | None = None
+    att_yaw: float | None = None
 
     # GPS 품질
-    gps_nsats: float 
-    hdop: float 
+    gps_nsats: float | None = None
+    hdop: float | None = None
 
-    # 센서 (XYZ 문자열)
-    imu0_acc: str 
-    imu1_acc: str 
-    imu0_gyr: str 
-    imu1_gyr: str 
-    mag0_mag: str 
-    mag1_mag: str 
-    mag2_mag: str 
+    # 센서 XYZ 문자열
+    imu0_acc: str | None = None
+    imu1_acc: str | None = None
+    imu0_gyr: str | None = None
+    imu1_gyr: str | None = None
+    mag0_mag: str | None = None
+    mag1_mag: str | None = None
+    mag2_mag: str | None = None
 
     # 기압, 거리
-    baro0_alt: float 
-    baro1_alt: float 
-    baro0_press: float 
-    col: float 
-    cum_dist: float 
+    baro0_alt: float | None = None
+    baro1_alt: float | None = None
+    baro0_press: float | None = None
+    col: float | None = None
+    cum_dist: float | None = None
