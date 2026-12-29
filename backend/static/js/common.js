@@ -56,7 +56,7 @@ const FLIGHTS=[  // TB_FLIGHT (최신순)
  {flight_id:'FLT-021',drone_id:'DR-02',member_id:'user01',flight_name:'착륙 충격 테스트',start_dt:'2026-12-17 16:30',end_dt:'2026-12-17 16:32',duration_sec:135,total_dist_m:540,max_alt_m:35.0,avg_speed_ms:4.0,max_speed_ms:7.2,home_lat:37.5558,home_lon:126.9225,anomaly_cnt:1,fault_start_sec:45,analyzed:true},
  {flight_id:'FLT-020',drone_id:'DR-03',member_id:'admin02',flight_name:'정상 기준 비행',start_dt:'2026-12-17 14:05',end_dt:'2026-12-17 14:09',duration_sec:250,total_dist_m:1320,max_alt_m:70.2,avg_speed_ms:5.3,max_speed_ms:8.1,home_lat:37.5561,home_lon:126.9219,anomaly_cnt:0,fault_start_sec:null,analyzed:true},
  {flight_id:'FLT-019',drone_id:'DR-01',member_id:'admin01',flight_name:'고도 유지 비행',start_dt:'2026-12-16 11:00',end_dt:'2026-12-16 11:03',duration_sec:180,total_dist_m:910,max_alt_m:75.5,avg_speed_ms:5.0,max_speed_ms:9.1,home_lat:37.5563,home_lon:126.9220,anomaly_cnt:0,fault_start_sec:null,analyzed:false}];
-const TYPES={1:'GPS',2:'가속도계',3:'자이로',4:'지자기',5:'기압계',6:'원격 제어'};   // TB_ANOMALY_TYPE
+const TYPES={1:'GPS',2:'가속도계',3:'자이로',4:'지자기',5:'기압계'};   // TB_ANOMALY_TYPE
 const CHECKS={   // TB_CHECK_TYPE: SENSOR_COLUMN → TYPE_CD, CHECK_ITEM
  GPS_NSats:{type_cd:1,check_item:'GPS 안테나 연결 상태와 주변 수신 환경(건물·금속 구조물)을 확인하세요.'},
  IMU_GyrX:{type_cd:3,check_item:'자이로 센서를 다시 보정(캘리브레이션)하고 비행 컨트롤러가 단단히 고정됐는지 확인하세요.'},

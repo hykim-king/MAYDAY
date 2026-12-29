@@ -4,13 +4,17 @@
 예: {"TIME_SEC": 117, "GPS_NSats": 3, "GPS_Lat": 33.62, "GPS_Lng": 72.95}
 """
 from collections import deque
-
+import logging
 from backend.core import fake_model  # TODO: ML 완성 후 ml.inference로 변경
 from backend.dao.anomaly_dao import AnomalyDao
 from backend.dto.anomaly_dto import AnomalyEvent, DetectionResult
+from sqlalchemy import text
+
+from backend.core.log_config import setup_logging
 from database.connection import engine
 
 anomaly_dao = AnomalyDao()
+logger = logging.getLogger(__name__)
 
 # TODO: ML 담당자와 확정한다. 한 번 판정할 때 사용하는 최근 데이터 개수(1초에 1개).
 WINDOW_SIZE = 5
@@ -29,14 +33,13 @@ class FlightDetector:
     최근 센서값과 진행 중인 이벤트를 비행마다 따로 기억한다.
     """
 
-    def __init__(self, flight_id: str, model_id: int):
+    def __init__(self, flight_id: str):
         self.flight_id = flight_id
-        self.model_id = model_id
         self.window = deque(maxlen=WINDOW_SIZE)  # 가득 차면 가장 오래된 값이 빠진다.
         self.event: AnomalyEvent | None = None   # 진행 중인 이벤트
         self.event_id: int | None = None
         with engine.begin() as conn:
-            anomaly_dao.delete_results(conn, flight_id, model_id)
+            anomaly_dao.delete_results(conn, flight_id)
 
     def process(self, sensor: dict) -> tuple[DetectionResult | None, dict | None]:
         """1초마다 호출한다. (판정 결과, 새로 시작된 이벤트)를 반환한다.
@@ -65,8 +68,7 @@ class FlightDetector:
         # commit은 with가 끝날 때 실행되므로, commit 실패도 잡도록 try를 with 바깥에 둔다.
         try:
             with engine.begin() as conn:
-                anomaly_dao.insert_score(conn, self.flight_id, self.model_id,
-                                         result.model_dump())
+                anomaly_dao.insert_score(conn, self.flight_id, result.model_dump())
                 new_event = self._update_event(conn, sensor, result)
             return new_event
         except Exception:
@@ -89,8 +91,7 @@ class FlightDetector:
                 sample_cnt=1, max_score=result.anomaly_score,
                 sensor_columns=list(result.sensor_columns),
                 GPS_Lat=sensor.get("GPS_Lat"), GPS_Lng=sensor.get("GPS_Lng"))
-            saved = anomaly_dao.insert_event(conn, self.flight_id, self.model_id,
-                                             self.event.model_dump())
+            saved = anomaly_dao.insert_event(conn, self.flight_id, self.event.model_dump())
             self.event_id = saved["event_id"]
             return saved
 

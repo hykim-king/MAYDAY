@@ -1,12 +1,12 @@
 """이상 점수(TB_ANOMALY_SCORE)와 이상 이벤트(TB_ANOMALY_EVENT) 저장/조회.
 
 conn은 service가 engine.begin()으로 만들어 넘긴다(commit/rollback 자동). DAO는 SQL만 실행한다.
-센서 컬럼명은 원본 데이터와 같은 이름(GPS_Lat, GPS_Lng)을 사용한다.
+DB의 LATITUDE, LONGITUDE는 코드에서 원본 데이터 이름(GPS_Lat, GPS_Lng)으로 다룬다.
 """
 from sqlalchemy import text
 
-# SQLAlchemy는 Oracle 컬럼명을 소문자로 돌려주므로 원본 이름으로 되돌린다.
-_ORIGINAL_NAMES = {"gps_lat": "GPS_Lat", "gps_lng": "GPS_Lng"}
+# 조회한 컬럼명(소문자)을 원본 데이터 이름으로 바꾼다.
+_ORIGINAL_NAMES = {"latitude": "GPS_Lat", "longitude": "GPS_Lng"}
 
 
 def _to_dicts(result) -> list[dict]:
@@ -28,45 +28,43 @@ def _join_columns(columns: list[str]) -> str | None:
 class AnomalyDao:
     """TB_ANOMALY_SCORE, TB_ANOMALY_EVENT 저장/조회."""
 
-    def delete_results(self, conn, flight_id: str, model_id: int) -> None:
+    def delete_results(self, conn, flight_id: int) -> None:
         """같은 비행을 다시 재생할 때 결과가 중복되지 않도록 이전 결과를 지운다."""
-        params = {"flight_id": flight_id, "model_id": model_id}
+        params = {"flight_id": flight_id}
         conn.execute(text("""
             DELETE FROM TB_ANOMALY_EVENT
-             WHERE FLIGHT_ID = :flight_id AND MODEL_ID = :model_id"""), params)
+             WHERE FLIGHT_ID = :flight_id"""), params)
         conn.execute(text("""
             DELETE FROM TB_ANOMALY_SCORE
-             WHERE FLIGHT_ID = :flight_id AND MODEL_ID = :model_id"""), params)
+             WHERE FLIGHT_ID = :flight_id"""), params)
 
-    def insert_score(self, conn, flight_id: str, model_id: int, score: dict) -> None:
+    def insert_score(self, conn, flight_id: int, score: dict) -> None:
         """1초 판정 결과를 저장한다. REG_DT는 DEFAULT SYSDATE로 채워진다."""
         conn.execute(text("""
             INSERT INTO TB_ANOMALY_SCORE
-                   (FLIGHT_ID, TIME_SEC, MODEL_ID, ANOMALY_SCORE, ANOMALY_LEVEL, TYPE_CD)
-            VALUES (:flight_id, :time_sec, :model_id, :anomaly_score, :anomaly_level, :type_cd)
+                   (FLIGHT_ID, TIME_SEC, ANOMALY_SCORE, ANOMALY_LEVEL, TYPE_CD)
+            VALUES (:flight_id, :time_sec, :anomaly_score, :anomaly_level, :type_cd)
             """), {
                 "flight_id": flight_id,
                 "time_sec": score["time_sec"],
-                "model_id": model_id,
                 "anomaly_score": score["anomaly_score"],
                 "anomaly_level": score["anomaly_level"],
                 "type_cd": score["type_cd"],
             })
 
-    def insert_event(self, conn, flight_id: str, model_id: int, event: dict) -> dict:
+    def insert_event(self, conn, flight_id: int, event: dict) -> dict:
         """이벤트를 저장하고 시퀀스로 발급된 event_id가 포함된 결과를 반환한다."""
         event_id = conn.execute(
-            text("SELECT SEQ_TB_ANOMALY_EVENT.NEXTVAL FROM DUAL")).scalar_one()
+            text("SELECT EVENT_ID_SEQ.NEXTVAL FROM DUAL")).scalar_one()
         conn.execute(text("""
             INSERT INTO TB_ANOMALY_EVENT
-                   (EVENT_ID, FLIGHT_ID, MODEL_ID, TYPE_CD, START_SEC, END_SEC,
-                    SAMPLE_CNT, MAX_SCORE, GPS_Lat, GPS_Lng, SENSOR_COLUMN)
-            VALUES (:event_id, :flight_id, :model_id, :type_cd,
+                   (EVENT_ID, FLIGHT_ID, TYPE_CD, START_SEC, END_SEC,
+                    SAMPLE_CNT, MAX_SCORE, LATITUDE, LONGITUDE, SENSOR_COLUMN)
+            VALUES (:event_id, :flight_id, :type_cd,
                     :start_sec, :end_sec, :sample_cnt, :max_score,
                     :gps_lat, :gps_lng, :sensor_column)
             """), {
                 "flight_id": flight_id,
-                "model_id": model_id,
                 "type_cd": event["type_cd"],
                 "start_sec": event["start_sec"],
                 "end_sec": event["end_sec"],
@@ -77,8 +75,7 @@ class AnomalyDao:
                 "sensor_column": _join_columns(event["sensor_columns"]),
                 "event_id": event_id,
             })
-        return {"event_id": event_id, "flight_id": flight_id,
-                "model_id": model_id, **event}
+        return {"event_id": event_id, "flight_id": flight_id, **event}
 
     def update_event(self, conn, event_id: int, event: dict) -> None:
         """진행 중인 이벤트의 종료 시각, 최고 점수 등을 갱신한다."""
@@ -87,8 +84,8 @@ class AnomalyDao:
                SET END_SEC = :end_sec,
                    SAMPLE_CNT = :sample_cnt,
                    MAX_SCORE = :max_score,
-                   GPS_Lat = :gps_lat,
-                   GPS_Lng = :gps_lng,
+                   LATITUDE = :gps_lat,
+                   LONGITUDE = :gps_lng,
                    SENSOR_COLUMN = :sensor_column
              WHERE EVENT_ID = :event_id
             """), {
@@ -101,20 +98,20 @@ class AnomalyDao:
                 "event_id": event_id,
             })
 
-    def find_scores(self, conn, flight_id: str, model_id: int) -> list[dict]:
+    def find_scores(self, conn, flight_id: int) -> list[dict]:
         """비행 1개의 1초 판정 결과를 시간순으로 조회한다."""
         result = conn.execute(text("""
-            SELECT FLIGHT_ID, TIME_SEC, MODEL_ID, ANOMALY_SCORE, ANOMALY_LEVEL, TYPE_CD
+            SELECT FLIGHT_ID, TIME_SEC, ANOMALY_SCORE, ANOMALY_LEVEL, TYPE_CD
               FROM TB_ANOMALY_SCORE
-             WHERE FLIGHT_ID = :flight_id AND MODEL_ID = :model_id
-             ORDER BY TIME_SEC"""), {"flight_id": flight_id, "model_id": model_id})
+             WHERE FLIGHT_ID = :flight_id
+             ORDER BY TIME_SEC"""), {"flight_id": flight_id})
         return _to_dicts(result)
 
-    def find_events(self, conn, flight_id: str) -> list[dict]:
+    def find_events(self, conn, flight_id: int) -> list[dict]:
         """비행 1개에서 발생한 이벤트를 시간순으로 조회한다."""
         result = conn.execute(text("""
-            SELECT EVENT_ID, FLIGHT_ID, MODEL_ID, TYPE_CD, START_SEC, END_SEC,
-                   SAMPLE_CNT, MAX_SCORE, GPS_Lat, GPS_Lng, SENSOR_COLUMN
+            SELECT EVENT_ID, FLIGHT_ID, TYPE_CD, START_SEC, END_SEC,
+                   SAMPLE_CNT, MAX_SCORE, LATITUDE, LONGITUDE, SENSOR_COLUMN
               FROM TB_ANOMALY_EVENT
              WHERE FLIGHT_ID = :flight_id
              ORDER BY START_SEC"""), {"flight_id": flight_id})
