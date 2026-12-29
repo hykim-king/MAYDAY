@@ -103,4 +103,4 @@ class FlightDAO:
             row_count = cursor.rowcount
             print("# 3. 처리 건수 cursor.rowcount:", row_count)
 
-            return row_count No newline at end of file
+            return row_count
