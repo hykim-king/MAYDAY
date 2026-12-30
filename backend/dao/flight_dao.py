@@ -3,9 +3,11 @@
 import oracledb
 from backend.flight_dto import FlightDTO
 
-"""flight dao: 명세 확정 후 구현."""
 
 class FlightDAO:
+
+    def __init__(self, conn):
+        self.conn = conn
 
     @staticmethod
     def flight_data_params(flight: FlightDTO) -> dict:
@@ -104,3 +106,51 @@ class FlightDAO:
             print("# 3. 처리 건수 cursor.rowcount:", row_count)
 
             return row_count
+        
+    def do_select(self, conn: oracledb.Connection, flight_id) -> list[FlightDTO]:
+        """비행 ID로 데이터 로드 (시간순)"""
+        sql = """
+            select
+                flight_id,
+                time_sec,
+                pos_lat,
+                pos_lng,
+                pos_relhomealt,
+                gps_alt,
+                gps_spd,
+                gps_vz,
+                att_roll,
+                att_pitch,
+                att_yaw,
+                gps_nsats,
+                hdop,
+                imu0_acc,
+                imu1_acc,
+                imu0_gyr,
+                imu1_gyr,
+                mag0_mag,
+                mag1_mag,
+                mag2_mag,
+                baro0_alt,
+                baro1_alt,
+                baro0_press,
+                baro1_press,
+                cum_dist
+            from tb_flight_data
+            where flight_id = :flight_id
+            order by time_sec
+        """
+
+        with conn.cursor() as cursor:
+            # 대량 조회 시 DB 왕복 횟수 감소
+            cursor.arraysize = 1000
+            cursor.prefetchrows = 1001
+
+            cursor.execute(sql, {"flight_id": flight_id})
+
+            # Oracle은 컬럼명을 대문자로 반환하므로 소문자로 변환
+            columns = [col[0].lower() for col in cursor.description]
+            flights = [FlightDTO(**dict(zip(columns, row))) for row in cursor]
+
+        print("# 조회 건수:", len(flights))
+        return flights
