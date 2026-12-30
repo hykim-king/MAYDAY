@@ -27,6 +27,7 @@ class AnomalyDao:
         logger.debug("[3] 처리된 행의 수:%s", result_count)
 
     def save_event(self, conn, flight_id:int, event:dict):
+        event_id = conn.execute(text("SELECT EVENT_ID_SEQ.NEXTVAL FROM DUAL")).scalar()
         sql=text("""
         INSERT INTO TB_ANOMALY_EVENT(
             FLIGHT_ID, TYPE_CD, SENSOR_COLUMN, START_SEC, END_SEC,
@@ -38,13 +39,13 @@ class AnomalyDao:
         )
         """)
         logger.debug("[1] event 삽입 시작")
-        result = conn.execute(sql, {**event, "flight_id":flight_id,
+        result = conn.execute(sql, {**event, "event_id": event_id, "flight_id":flight_id,
             "sensor_column": ",".join(event["sensor_column"])})
         logger.debug("[2] event 삽입 완료")
 
         result_count = result.rowcount
         logger.debug("[3] 처리된 행의 수:%s", result_count)
-        return result.out_parameters["event_id"]
+        return event_id
 
     def update_event(self, conn, event_id:int, event:dict):
         sql = text("""

@@ -1,0 +1,6 @@
+2026-12-28 15:47:38,929 [DEBUG   ] __main__.main() :124 - [{'type_cd': 0, 'type_name': 'NORMAL'}, {'type_cd': 1, 'type_name': 'GPS'}, {'type_cd': 2, 'type_name': 'ACCEL'}, {'type_cd': 3, 'type_name': 'GYRO'}, {'type_cd': 4, 'type_name': 'COMPASS'}, {'type_cd': 5, 'type_name': 'BARO'}]
+2026-12-28 16:28:40,108 [DEBUG   ] __main__.main() :124 - [{'type_cd': 0, 'type_name': 'NORMAL'}, {'type_cd': 1, 'type_name': 'GPS'}, {'type_cd': 2, 'type_name': 'ACCEL'}, {'type_cd': 3, 'type_name': 'GYRO'}, {'type_cd': 4, 'type_name': 'COMPASS'}, {'type_cd': 5, 'type_name': 'BARO'}]
+2026-12-28 16:29:36,673 [DEBUG   ] __main__.main() :124 - [{'type_cd': 0, 'type_name': 'NORMAL'}, {'type_cd': 1, 'type_name': 'GPS'}, {'type_cd': 2, 'type_name': 'ACCEL'}, {'type_cd': 3, 'type_name': 'GYRO'}, {'type_cd': 4, 'type_name': 'COMPASS'}, {'type_cd': 5, 'type_name': 'BARO'}]
+2026-12-28 16:40:28,492 [DEBUG   ] __main__.<module>() :36 - sqlalchemy DB Connection 테스트
+2026-12-28 16:40:28,492 [DEBUG   ] __main__.<module>() :37 - DB_USER:MAYDAY
+2026-12-28 16:40:28,492 [DEBUG   ] __main__.<module>() :38 - Connection Pool:Pool size: 5  Connections in pool: 0 Current Overflow: -5 Current Checked out connections: 0
