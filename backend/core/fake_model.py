@@ -1,8 +1,9 @@
 """가짜 ML 모델. 이상 이벤트가 규칙대로 저장되는지 확인하는 용도이다.
 
 tests/backend/sample_flight.csv(1~20초)를 넣으면 아래 시나리오대로 판정한다.
-윈도우가 5개라서 1~4초는 판정하지 않고 5초부터 결과가 나온다.
+1초 1행으로 판정하므로 1초부터 결과가 나온다.
 
+    1~4초   NORMAL
     5~7초   GPS 이상(91, 95, 85)  -> 이벤트1 생성, 이어서 갱신(최대 95)
     8~9초   NORMAL                -> 이벤트1 종료
     10~11초 GPS 이상              -> 이벤트2 (NORMAL 뒤 새 이벤트)
@@ -34,4 +35,4 @@ def predict(window: list[dict]) -> dict:
     time_sec = window[-1]["TIME_SEC"]
     level, score, type_cd, columns = SCENARIO.get(time_sec, ("NORMAL", 5.0, 0, []))
     return {"time_sec": time_sec, "anomaly_score": score, "anomaly_level": level,
-            "type_cd": type_cd, "sensor_columns": columns}
+            "type_cd": type_cd, "sensor_column": columns}
