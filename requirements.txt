@@ -12,3 +12,4 @@ pytest
 httpx
 jupyter
 jinja2
+bcrypt
