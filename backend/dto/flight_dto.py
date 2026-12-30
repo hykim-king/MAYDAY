@@ -20,6 +20,7 @@ class FlightCreate(BaseModel):
 
 
 class FlightDTO(BaseModel):
+    flight_id : int
     time_sec: int
     pos_lat: float | None = None
     pos_lng: float | None = None

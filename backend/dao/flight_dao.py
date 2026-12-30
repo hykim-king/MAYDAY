@@ -93,7 +93,7 @@ class FlightDAO:
                 :baro0_press,
                 :baro1_press,
                 :cum_dist,
-                SYSDATE);
+                SYSDATE)
             """
 
         row_count = 0
