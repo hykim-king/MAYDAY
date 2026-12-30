@@ -37,9 +37,3 @@ class FlightStream:
 
         # 5. 처리 결과. event는 이상이 시작된 순간에만 있다.
         return data, result, event
-
-    def make_rows(self, row):
-        """들어온 row시간단위 체크해서 flight_data에 추가 후 초 단위 바뀌면 recieve에 rows넣어주기
-            마지막 초 처리할 때는 다음 데이터가 없어서 안넘겨줄 수 있으니 따로 잘 처리하자
-        """
-        pass
