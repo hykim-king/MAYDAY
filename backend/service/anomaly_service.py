@@ -45,7 +45,7 @@ class FlightDetector:
 
         self.window.append(sensor)
         if len(self.window) < WINDOW_SIZE:
-            self.score_save(AnomalyScoreDTO(time_sec=self.window[-1]["time_sec"]))
+            self.score_save(sensor, AnomalyScoreDTO(time_sec=self.window[-1]["time_sec"]))
             return None, None
 
         # ml 모델에 서 스코어 계산
@@ -53,7 +53,7 @@ class FlightDetector:
         result = predict(self.window)
         result["time_sec"] = self.window[-1]["time_sec"]
         result = AnomalyScoreDTO(**result)
-        
+
         return result, self.score_save(sensor, result)
 
     def score_save(self, sensor: dict, result: AnomalyScoreDTO) -> dict | None:
