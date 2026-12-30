@@ -8,7 +8,7 @@ from uuid import uuid4
 import pandas as pd
 
 from backend.core.config import ROOT
-from backend.core.fake_database import get_connection  # TODO: DB 구축 후 database로 변경
+from backend.core.fake_database import get_connection  # TODO: DB 구축 후 database.connection으로 변경
 from backend.dao.dataset_dao import DatasetDao
 
 dataset_dao = DatasetDao()
