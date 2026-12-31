@@ -8,6 +8,7 @@ import logging
 from backend.core import fake_model  # TODO: ML 완성 후 ml.inference로 변경
 from backend.dao.anomaly_dao import AnomalyDao
 from backend.dto.anomaly_dto import AnomalyEventDTO, AnomalyScoreDTO
+from backend.dto.search_dto import EventSearchDTO
 from sqlalchemy import text
 
 from backend.core.log_config import setup_logging
@@ -34,7 +35,10 @@ class FlightDetector:
         self.event: AnomalyEventDTO | None = None   # 진행 중인 이벤트
         self.event_id: int | None = None
 
-    def process(self, sensor: dict) -> tuple[AnomalyScoreDTO | None, dict | None]:
+        with engine.begin() as conn:
+            anomaly_dao.delete_scores(conn, self.flight_id)
+    
+    def detect_anomaly(self, sensor: dict) -> tuple[AnomalyScoreDTO | None, dict | None]:
         """1초마다 호출한다. (판정 결과, 새로 시작된 이벤트)를 반환한다.
         데이터가 아직 부족하면 판정 결과가 None이고,
         새 이벤트는 이상이 시작된 순간에만 반환한다(알림용).
@@ -102,3 +106,32 @@ class FlightDetector:
                 event.longitude= sensor["pos_lng"]
         anomaly_dao.update_event(conn, self.event_id, event.model_dump())
         return None
+
+class AnomalyService:
+    """이상탐지 관련 서비스. DAO와 DTO를 연결한다."""
+
+    def get_events(self, search: EventSearchDTO):
+        """검색 조건에 맞는 이벤트 목록을 조회한다 (이상 내역)."""
+        # [{}, {}, ...] 형태로 나옴
+        with engine.begin() as conn:
+            return anomaly_dao.retrieve_events(conn, search)
+
+    def get_event_summary(self):
+        """전체, 위험, 주의 건수와 이상이 있는 비행 수를 조회한다 (이상 내역 상단)."""
+        # 이상 건수, 위험 건수, 주의 건수, 이상이 있는 비행 수가 반환됨.
+        with engine.begin() as conn:
+            return anomaly_dao.retrieve_event_summary(conn)
+
+    def get_event_detail(self, event_id: int):
+        """이벤트 1건을 점검 사항, 센서 비교와 함께 조회한다 (이상 상세)."""
+        # 하나의 이벤트 내용과 드론아이디 비행이름이 반환됨.
+        with engine.begin() as conn:
+            return anomaly_dao.retrieve_event_detail(conn, event_id)
+
+    def get_scores(self, event_id: int):
+        """비행 1개의 1초별 점수를 조회한다 (점수 그래프)."""
+        # 각 초당 점수가 나온다 (시간, 점수)
+        with engine.begin() as conn:
+            return anomaly_dao.retrieve_scores(conn, event_id)
+
+

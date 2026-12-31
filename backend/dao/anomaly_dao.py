@@ -164,7 +164,7 @@ class AnomalyDao:
         logger.debug("[2] 점검사항 조회 완료")
         return result
 
-    def get_event_summary(self, conn):
+    def retrieve_event_summary(self, conn):
         """전체, 위험, 주의 건수와 이상이 있는 비행 수를 조회한다."""
         sql = text("""
             select count(*) as total_count,
@@ -223,6 +223,19 @@ class AnomalyDao:
         logger.debug("[2] 점수 조회 완료")
         return result
 
-    # def delete_by_flight(self, conn, flight_id:int):
-    #     """비행 1개의 점수와 이벤트를 모두 삭제한다 (다시 판단할 때 사용)."""
-    #     raise NotImplementedError
+    # 판단 중 중간에 잘 못될 경우 전체 삭제하기위함
+    def delete_scores(self, conn, flight_id:int):
+        """비행 1개의 점수와 이벤트를 모두 삭제한다 (다시 판단할 때 사용)."""
+        sql = text("""
+            delete from TB_ANOMALY_SCORE where flight_id = :flight_id
+        """)
+        logger.debug("[1] 점수 삭제 시작")
+        result = conn.execute(sql, {"flight_id": flight_id})
+        logger.debug("[2] 점수 삭제 완료")
+        sql = text("""
+            delete from TB_ANOMALY_EVENT where flight_id = :flight_id
+        """)
+        logger.debug("[1] 이벤트 삭제 시작")
+        result = conn.execute(sql, {"flight_id": flight_id})
+        logger.debug("[2] 이벤트 삭제 완료")
+        
