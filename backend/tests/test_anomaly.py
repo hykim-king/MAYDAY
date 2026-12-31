@@ -30,7 +30,6 @@ SENSOR_DATA = [
     # 10초: 정상
     {"time_sec": 10, "pos_lat": 33.6204500, "pos_lng": 72.9504500, "gps_nsats": 14, "hdop": 0.70, "imu0_acc": "0.02,-0.01,-9.81", "imu1_acc": "0.03,-0.02,-9.80"},
 ]
-
     
 class TestAnomalyDAO:
 

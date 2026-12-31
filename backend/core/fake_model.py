@@ -20,10 +20,10 @@ TODO: ML 추론 함수(ml/inference.py)가 완성되면 이 파일을 삭제한�
 SCENARIO = {
     3: (65.0, 1, ["GPS_NSATS"]),
     4: (91.0, 1, ["GPS_NSATS"]),
-    5: (95.0, 1, ["GPS_NSATS", "HDOP"]),
+    5: (95.0, 1, ["GPS_NSATS"]),
     6: (97.0, 1, ["GPS_NSATS"]),
     8: (88.0, 2, ["IMU0_ACC"]),
-    9: (92.0, 2, ["IMU0_ACC", "IMU1_ACC"]),
+    9: (92.0, 2, ["IMU0_ACC"]),
 }
 
 
