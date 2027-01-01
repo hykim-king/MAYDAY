@@ -225,7 +225,7 @@ class TestAnomalyDAO:
 
         assert increase == {"total_count": 2, "anomaly_count": 1, "warn_count": 1, "flight_count": 1}
 
-    @pytest.mark.skip()
+    # @pytest.mark.skip()
     def test_retrieve_sensor_compare(self):
         gps = self.dao.retrieve_sensor_compare(self.conn, "GPS_NSATS", self.flight_id, 3, 6)
 
@@ -233,6 +233,10 @@ class TestAnomalyDAO:
         assert float(gps["anomaly_avg"]) == pytest.approx(5)       # 3~6초
         # 숫자 컬럼이 아니면 None
         assert self.dao.retrieve_sensor_compare(self.conn, "IMU0_ACC", self.flight_id, 8, 9) is None
+        # "x,y,z"로 저장된 컬럼은 축별 이름으로 조회한다.
+        acc = self.dao.retrieve_sensor_compare(self.conn, "imu0_x_acc", self.flight_id, 8, 9)
+        assert float(acc["normal_avg"]) == pytest.approx(0.02)
+        assert float(acc["anomaly_avg"]) == pytest.approx(8.7)
 
     @pytest.mark.skip()
     def test_retrieve_scores(self):

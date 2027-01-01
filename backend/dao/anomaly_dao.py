@@ -8,9 +8,18 @@ from backend.dto.search_dto import EventSearchDTO
 
 logger = logging.getLogger(__name__)
 
-# 평균을 낼 수 있는 숫자 컬럼. "x,y,z" 문자열인 IMU, MAG 컬럼은 제외한다.
+# 평균을 낼 수 있는 숫자 컬럼.
+# ATT_ROLL, ATT_PITCH, ATT_YAW는 0~360 범위라 평균이 의미가 없으므로 일단 제외.
 AVG_COLUMNS = {"GPS_NSATS", "HDOP", "GPS_ALT", "GPS_SPD", "GPS_VZ",
-               "BARO0_ALT", "BARO1_ALT", "BARO0_PRESS", "BARO1_PRESS"}
+               "BARO0_ALT", "BARO1_ALT", "BARO0_PRESS", "BARO1_PRESS", "POS_RELHOMEALT"}
+
+# "x,y,z" 문자열이라 나눠서 평균을 내는 컬럼
+XYZ_COLUMNS = {
+    f"{sensor}_{axis}_{kind}": (f"{sensor}_{kind}", i)
+    for sensor, kind in [("IMU0", "ACC"), ("IMU1", "ACC"), ("IMU0", "GYR"), ("IMU1", "GYR"),
+                         ("MAG0", "MAG"), ("MAG1", "MAG"), ("MAG2", "MAG")]
+    for i, axis in enumerate("XYZ", start=1)
+}
 
 class AnomalyDao:
     """TB_ANOMALY_SCORE, TB_ANOMALY_EVENT 저장/조회."""
@@ -179,14 +188,20 @@ class AnomalyDao:
         return result
 
     def retrieve_sensor_compare(self, conn, column:str, flight_id:int, start_sec:int, end_sec:int):
-        """센서 1개의 정상 구간 평균과 이상 구간 평균을 조회한다. 숫자 컬럼이 아니면 None."""
-        # 컬럼명은 바인드 변수로 넣을 수 없으므로, 허용한 이름만 SQL에 넣는다.
-        if column not in AVG_COLUMNS:
+        """센서 1개의 정상 구간 평균과 이상 구간 평균을 조회한다. 허용하지 않은 이름이면 None."""
+
+        column = column.upper()
+        if column in AVG_COLUMNS:
+            value = f"d.{column}"
+        elif column in XYZ_COLUMNS:
+            db_column, order = XYZ_COLUMNS[column]
+            value = f"to_number(regexp_substr(d.{db_column}, '[^,]+', 1, {order}))"
+        else:
             return None
 
         sql = text(f"""
-            select avg(case when s.anomaly_level = 'NORMAL' then d.{column} end) as normal_avg,
-                avg(case when d.time_sec between :start_sec and :end_sec then d.{column} end) as anomaly_avg
+            select avg(case when s.anomaly_level = 'NORMAL' then {value} end) as normal_avg,
+                avg(case when d.time_sec between :start_sec and :end_sec then {value} end) as anomaly_avg
             from TB_FLIGHT_DATA d
             join TB_ANOMALY_SCORE s on s.flight_id = d.flight_id and s.time_sec = d.time_sec
             where d.flight_id = :flight_id
