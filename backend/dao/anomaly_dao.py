@@ -84,7 +84,7 @@ class AnomalyDao:
             "page_size": search.page_size,
             "page_no": search.page_no
         }
-        if search.keyword is not None:
+        if search.keyword:
             conditions.append("(f.flight_name = :keyword)")
             params["keyword"] = search.keyword
 

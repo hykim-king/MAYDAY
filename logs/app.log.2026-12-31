@@ -1,0 +1,729 @@
+2026-12-31 00:31:27,718 [DEBUG   ] backend.tests.conftest.conn() :19 - [SETUP] 트랜잭션 시작
+2026-12-31 00:31:27,719 [DEBUG   ] backend.tests.test_connection.test_connection99() :13 - Executing SQL: SELECT 1 FROM dual
+2026-12-31 00:31:27,720 [DEBUG   ] backend.tests.test_connection.test_connection99() :15 - result: <sqlalchemy.engine.cursor.CursorResult object at 0x108afb0e0>
+2026-12-31 00:31:27,720 [DEBUG   ] backend.tests.test_connection.test_connection99() :17 - value: 1
+2026-12-31 00:31:27,720 [DEBUG   ] backend.tests.test_connection.test_connection99() :20 - Database connection test passed.
+2026-12-31 00:31:27,721 [DEBUG   ] backend.tests.conftest.conn() :26 - [TEARDOWN] 트랜잭션 롤백
+2026-12-31 00:37:22,203 [DEBUG   ] backend.tests.test_anomaly.setup_method() :51 - 
+----------setup_method----------
+2026-12-31 00:37:22,265 [DEBUG   ] backend.tests.conftest.conn() :19 - [SETUP] 트랜잭션 시작
+2026-12-31 00:37:22,872 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:37:22,967 [DEBUG   ] backend.tests.conftest.conn() :26 - [TEARDOWN] 트랜잭션 롤백
+2026-12-31 00:37:22,967 [DEBUG   ] backend.tests.test_anomaly.teardown_method() :44 - 
+----------teardown_method----------
+2026-12-31 00:46:38,637 [DEBUG   ] backend.tests.test_anomaly.setup_method() :51 - 
+----------setup_method----------
+2026-12-31 00:46:38,681 [DEBUG   ] backend.tests.conftest.conn() :19 - [SETUP] 트랜잭션 시작
+2026-12-31 00:46:38,740 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:46:38,820 [DEBUG   ] backend.tests.conftest.conn() :26 - [TEARDOWN] 트랜잭션 롤백
+2026-12-31 00:46:38,821 [DEBUG   ] backend.tests.test_anomaly.teardown_method() :44 - 
+----------teardown_method----------
+2026-12-31 00:47:26,428 [DEBUG   ] backend.tests.test_anomaly.setup_method() :77 - 
+----------setup_method----------
+2026-12-31 00:47:26,457 [DEBUG   ] backend.tests.conftest.conn() :19 - [SETUP] 트랜잭션 시작
+2026-12-31 00:47:26,507 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:47:26,508 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:47:26,508 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:47:26,508 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:47:26,508 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:47:26,509 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:47:26,509 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:47:26,509 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:47:26,509 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:47:26,510 [DEBUG   ] backend.dao.anomaly_dao.save_event() :42 - [1] event 삽입 시작
+2026-12-31 00:47:26,515 [DEBUG   ] backend.tests.conftest.conn() :26 - [TEARDOWN] 트랜잭션 롤백
+2026-12-31 00:47:26,516 [DEBUG   ] backend.tests.test_anomaly.teardown_method() :70 - 
+----------teardown_method----------
+2026-12-31 00:50:45,204 [DEBUG   ] backend.tests.test_anomaly.setup_method() :77 - 
+----------setup_method----------
+2026-12-31 00:50:45,225 [DEBUG   ] backend.tests.conftest.conn() :19 - [SETUP] 트랜잭션 시작
+2026-12-31 00:50:45,275 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:50:45,277 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:50:45,277 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:50:45,277 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:50:45,277 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:50:45,277 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:50:45,278 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:50:45,278 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:50:45,278 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:50:45,279 [DEBUG   ] backend.dao.anomaly_dao.save_event() :42 - [1] event 삽입 시작
+2026-12-31 00:50:45,280 [DEBUG   ] backend.dao.anomaly_dao.save_event() :45 - [2] event 삽입 완료
+2026-12-31 00:50:45,280 [DEBUG   ] backend.dao.anomaly_dao.save_event() :48 - [3] 처리된 행의 수:1
+2026-12-31 00:50:45,280 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:50:45,281 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:50:45,281 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:50:45,281 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 00:50:45,284 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 00:50:45,284 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 00:50:45,284 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:50:45,284 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:50:45,284 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:50:45,284 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 00:50:45,285 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 00:50:45,285 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 00:50:45,285 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:50:45,285 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:50:45,285 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:50:45,285 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 00:50:45,285 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 00:50:45,285 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 00:50:45,285 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:50:45,286 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:50:45,286 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:50:45,286 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:50:45,286 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:50:45,286 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:50:45,286 [DEBUG   ] backend.dao.anomaly_dao.save_event() :42 - [1] event 삽입 시작
+2026-12-31 00:50:45,287 [DEBUG   ] backend.dao.anomaly_dao.save_event() :45 - [2] event 삽입 완료
+2026-12-31 00:50:45,287 [DEBUG   ] backend.dao.anomaly_dao.save_event() :48 - [3] 처리된 행의 수:1
+2026-12-31 00:50:45,287 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:50:45,287 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:50:45,287 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:50:45,287 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 00:50:45,287 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 00:50:45,287 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 00:50:45,287 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:50:45,288 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:50:45,288 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:50:45,309 [DEBUG   ] backend.tests.conftest.conn() :26 - [TEARDOWN] 트랜잭션 롤백
+2026-12-31 00:50:45,310 [DEBUG   ] backend.tests.test_anomaly.teardown_method() :70 - 
+----------teardown_method----------
+2026-12-31 00:50:59,118 [DEBUG   ] backend.tests.test_anomaly.setup_method() :77 - 
+----------setup_method----------
+2026-12-31 00:50:59,147 [DEBUG   ] backend.tests.conftest.conn() :19 - [SETUP] 트랜잭션 시작
+2026-12-31 00:50:59,231 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:50:59,232 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:50:59,232 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:50:59,233 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:50:59,234 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:50:59,234 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:50:59,234 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:50:59,235 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:50:59,235 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:50:59,236 [DEBUG   ] backend.dao.anomaly_dao.save_event() :42 - [1] event 삽입 시작
+2026-12-31 00:50:59,236 [DEBUG   ] backend.dao.anomaly_dao.save_event() :45 - [2] event 삽입 완료
+2026-12-31 00:50:59,236 [DEBUG   ] backend.dao.anomaly_dao.save_event() :48 - [3] 처리된 행의 수:1
+2026-12-31 00:50:59,236 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:50:59,237 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:50:59,237 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:50:59,237 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 00:50:59,237 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 00:50:59,237 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 00:50:59,237 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:50:59,237 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:50:59,238 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:50:59,238 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 00:50:59,238 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 00:50:59,238 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 00:50:59,238 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:50:59,239 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:50:59,239 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:50:59,239 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 00:50:59,239 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 00:50:59,239 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 00:50:59,239 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:50:59,239 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:50:59,240 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:50:59,240 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:50:59,240 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:50:59,240 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:50:59,241 [DEBUG   ] backend.dao.anomaly_dao.save_event() :42 - [1] event 삽입 시작
+2026-12-31 00:50:59,242 [DEBUG   ] backend.dao.anomaly_dao.save_event() :45 - [2] event 삽입 완료
+2026-12-31 00:50:59,242 [DEBUG   ] backend.dao.anomaly_dao.save_event() :48 - [3] 처리된 행의 수:1
+2026-12-31 00:50:59,242 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:50:59,243 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:50:59,243 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:50:59,243 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 00:50:59,243 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 00:50:59,243 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 00:50:59,243 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:50:59,243 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:50:59,244 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:50:59,245 [DEBUG   ] backend.tests.conftest.conn() :26 - [TEARDOWN] 트랜잭션 롤백
+2026-12-31 00:50:59,245 [DEBUG   ] backend.tests.test_anomaly.teardown_method() :70 - 
+----------teardown_method----------
+2026-12-31 00:53:08,212 [DEBUG   ] backend.tests.test_anomaly.setup_method() :77 - 
+----------setup_method----------
+2026-12-31 00:53:08,248 [DEBUG   ] backend.tests.conftest.conn() :19 - [SETUP] 트랜잭션 시작
+2026-12-31 00:53:08,305 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:53:08,377 [DEBUG   ] backend.tests.conftest.conn() :26 - [TEARDOWN] 트랜잭션 롤백
+2026-12-31 00:53:08,378 [DEBUG   ] backend.tests.test_anomaly.teardown_method() :70 - 
+----------teardown_method----------
+2026-12-31 00:53:55,553 [DEBUG   ] backend.tests.test_anomaly.setup_method() :77 - 
+----------setup_method----------
+2026-12-31 00:53:55,594 [DEBUG   ] backend.tests.conftest.conn() :19 - [SETUP] 트랜잭션 시작
+2026-12-31 00:53:55,645 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:57:15,112 [DEBUG   ] backend.tests.test_anomaly.setup_method() :77 - 
+----------setup_method----------
+2026-12-31 00:57:15,142 [DEBUG   ] backend.tests.conftest.conn() :19 - [SETUP] 트랜잭션 시작
+2026-12-31 00:57:15,196 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:57:15,196 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:57:15,197 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:57:15,198 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:57:15,198 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:57:15,198 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:57:15,199 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:57:15,200 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:57:15,200 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:57:15,200 [DEBUG   ] backend.dao.anomaly_dao.save_event() :42 - [1] event 삽입 시작
+2026-12-31 00:57:15,201 [DEBUG   ] backend.dao.anomaly_dao.save_event() :45 - [2] event 삽입 완료
+2026-12-31 00:57:15,201 [DEBUG   ] backend.dao.anomaly_dao.save_event() :48 - [3] 처리된 행의 수:1
+2026-12-31 00:57:15,202 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:57:15,203 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:57:15,203 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:57:15,203 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 00:57:15,203 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 00:57:15,203 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 00:57:15,204 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:57:15,205 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:57:15,205 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:57:15,205 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 00:57:15,205 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 00:57:15,205 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 00:57:15,206 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:57:15,207 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:57:15,207 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:57:15,207 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 00:57:15,207 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 00:57:15,207 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 00:57:15,208 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:57:15,208 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:57:15,208 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:57:15,210 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:57:15,210 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:57:15,210 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:57:15,210 [DEBUG   ] backend.dao.anomaly_dao.save_event() :42 - [1] event 삽입 시작
+2026-12-31 00:57:15,211 [DEBUG   ] backend.dao.anomaly_dao.save_event() :45 - [2] event 삽입 완료
+2026-12-31 00:57:15,211 [DEBUG   ] backend.dao.anomaly_dao.save_event() :48 - [3] 처리된 행의 수:1
+2026-12-31 00:57:15,212 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:57:15,213 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:57:15,213 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:57:15,213 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 00:57:15,214 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 00:57:15,214 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 00:57:15,216 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:57:15,216 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:57:15,216 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:57:15,218 [DEBUG   ] backend.tests.test_anomaly.teardown_method() :70 - 
+----------teardown_method----------
+2026-12-31 00:59:28,952 [DEBUG   ] backend.tests.test_anomaly.setup_method() :78 - 
+----------setup_method----------
+2026-12-31 00:59:35,052 [DEBUG   ] backend.tests.test_anomaly.setup_method() :78 - 
+----------setup_method----------
+2026-12-31 00:59:35,084 [DEBUG   ] backend.tests.conftest.conn() :19 - [SETUP] 트랜잭션 시작
+2026-12-31 00:59:35,139 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:59:35,140 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:59:35,140 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,141 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:59:35,141 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:59:35,141 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,142 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:59:35,143 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:59:35,143 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,143 [DEBUG   ] backend.dao.anomaly_dao.save_event() :42 - [1] event 삽입 시작
+2026-12-31 00:59:35,144 [DEBUG   ] backend.dao.anomaly_dao.save_event() :45 - [2] event 삽입 완료
+2026-12-31 00:59:35,144 [DEBUG   ] backend.dao.anomaly_dao.save_event() :48 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,145 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:59:35,145 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:59:35,145 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,145 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 00:59:35,146 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 00:59:35,146 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,147 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:59:35,147 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:59:35,147 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,147 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 00:59:35,147 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 00:59:35,147 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,148 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:59:35,149 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:59:35,149 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,149 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 00:59:35,149 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 00:59:35,149 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,150 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:59:35,150 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:59:35,150 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,151 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:59:35,151 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:59:35,151 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,152 [DEBUG   ] backend.dao.anomaly_dao.save_event() :42 - [1] event 삽입 시작
+2026-12-31 00:59:35,152 [DEBUG   ] backend.dao.anomaly_dao.save_event() :45 - [2] event 삽입 완료
+2026-12-31 00:59:35,152 [DEBUG   ] backend.dao.anomaly_dao.save_event() :48 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,153 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:59:35,153 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:59:35,153 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,153 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 00:59:35,154 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 00:59:35,154 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,155 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:59:35,155 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:59:35,155 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,156 [DEBUG   ] backend.tests.test_anomaly.teardown_method() :71 - 
+----------teardown_method----------
+2026-12-31 00:59:35,393 [DEBUG   ] backend.tests.test_anomaly.setup_method() :78 - 
+----------setup_method----------
+2026-12-31 00:59:35,425 [DEBUG   ] backend.tests.conftest.conn() :19 - [SETUP] 트랜잭션 시작
+2026-12-31 00:59:35,469 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:59:35,470 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:59:35,470 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,471 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:59:35,471 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:59:35,471 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,472 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:59:35,473 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:59:35,473 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,473 [DEBUG   ] backend.dao.anomaly_dao.save_event() :42 - [1] event 삽입 시작
+2026-12-31 00:59:35,474 [DEBUG   ] backend.dao.anomaly_dao.save_event() :45 - [2] event 삽입 완료
+2026-12-31 00:59:35,474 [DEBUG   ] backend.dao.anomaly_dao.save_event() :48 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,475 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:59:35,476 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:59:35,476 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,476 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 00:59:35,476 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 00:59:35,476 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,477 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:59:35,477 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:59:35,477 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,477 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 00:59:35,478 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 00:59:35,478 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,478 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:59:35,479 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:59:35,479 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,479 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 00:59:35,479 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 00:59:35,479 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,480 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:59:35,480 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:59:35,480 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,481 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:59:35,482 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:59:35,482 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,482 [DEBUG   ] backend.dao.anomaly_dao.save_event() :42 - [1] event 삽입 시작
+2026-12-31 00:59:35,482 [DEBUG   ] backend.dao.anomaly_dao.save_event() :45 - [2] event 삽입 완료
+2026-12-31 00:59:35,482 [DEBUG   ] backend.dao.anomaly_dao.save_event() :48 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,483 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:59:35,483 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:59:35,483 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,484 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 00:59:35,484 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 00:59:35,484 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,485 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 00:59:35,485 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 00:59:35,485 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 00:59:35,486 [DEBUG   ] backend.tests.test_anomaly.teardown_method() :71 - 
+----------teardown_method----------
+2026-12-31 01:02:22,704 [DEBUG   ] backend.tests.test_anomaly.setup_method() :78 - 
+----------setup_method----------
+2026-12-31 01:02:22,793 [DEBUG   ] backend.tests.conftest.conn() :19 - [SETUP] 트랜잭션 시작
+2026-12-31 01:02:22,853 [DEBUG   ] backend.tests.test_anomaly.teardown_method() :71 - 
+----------teardown_method----------
+2026-12-31 01:03:02,709 [DEBUG   ] backend.tests.test_anomaly.setup_method() :78 - 
+----------setup_method----------
+2026-12-31 01:03:02,808 [DEBUG   ] backend.tests.conftest.conn() :19 - [SETUP] 트랜잭션 시작
+2026-12-31 01:03:02,868 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:03:02,870 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:03:02,870 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:03:02,871 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:03:02,872 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:03:02,872 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:03:02,872 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:03:02,873 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:03:02,873 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:03:02,874 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:03:02,874 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:03:02,874 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:03:02,875 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:03:02,876 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:03:02,876 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:03:02,877 [DEBUG   ] backend.dao.anomaly_dao.save_event() :42 - [1] event 삽입 시작
+2026-12-31 01:03:02,878 [DEBUG   ] backend.dao.anomaly_dao.save_event() :45 - [2] event 삽입 완료
+2026-12-31 01:03:02,878 [DEBUG   ] backend.dao.anomaly_dao.save_event() :48 - [3] 처리된 행의 수:1
+2026-12-31 01:03:02,879 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:03:02,880 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:03:02,880 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:03:02,880 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 01:03:02,881 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 01:03:02,881 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 01:03:02,882 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:03:02,882 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:03:02,882 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:03:02,883 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:03:02,884 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:03:02,884 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:03:02,884 [DEBUG   ] backend.dao.anomaly_dao.save_event() :42 - [1] event 삽입 시작
+2026-12-31 01:03:02,884 [DEBUG   ] backend.dao.anomaly_dao.save_event() :45 - [2] event 삽입 완료
+2026-12-31 01:03:02,885 [DEBUG   ] backend.dao.anomaly_dao.save_event() :48 - [3] 처리된 행의 수:1
+2026-12-31 01:03:02,885 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:03:02,886 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:03:02,886 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:03:02,886 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 01:03:02,886 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 01:03:02,886 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 01:03:02,887 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:03:02,887 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:03:02,887 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:03:02,888 [DEBUG   ] backend.tests.test_anomaly.teardown_method() :71 - 
+----------teardown_method----------
+2026-12-31 01:07:32,274 [DEBUG   ] backend.tests.test_anomaly.setup_method() :78 - 
+----------setup_method----------
+2026-12-31 01:07:32,340 [DEBUG   ] backend.tests.conftest.conn() :19 - [SETUP] 트랜잭션 시작
+2026-12-31 01:07:32,401 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:07:32,402 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:07:32,402 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:07:32,404 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:07:32,404 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:07:32,404 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:07:32,405 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:07:32,406 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:07:32,406 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:07:32,406 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:07:32,407 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:07:32,407 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:07:32,408 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:07:32,408 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:07:32,408 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:07:32,410 [DEBUG   ] backend.dao.anomaly_dao.save_event() :42 - [1] event 삽입 시작
+2026-12-31 01:07:32,411 [DEBUG   ] backend.dao.anomaly_dao.save_event() :45 - [2] event 삽입 완료
+2026-12-31 01:07:32,411 [DEBUG   ] backend.dao.anomaly_dao.save_event() :48 - [3] 처리된 행의 수:1
+2026-12-31 01:07:32,412 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:07:32,412 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:07:32,412 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:07:32,412 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 01:07:32,413 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 01:07:32,413 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 01:07:32,414 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:07:32,415 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:07:32,415 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:07:32,416 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:07:32,416 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:07:32,416 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:07:32,416 [DEBUG   ] backend.dao.anomaly_dao.save_event() :42 - [1] event 삽입 시작
+2026-12-31 01:07:32,417 [DEBUG   ] backend.dao.anomaly_dao.save_event() :45 - [2] event 삽입 완료
+2026-12-31 01:07:32,417 [DEBUG   ] backend.dao.anomaly_dao.save_event() :48 - [3] 처리된 행의 수:1
+2026-12-31 01:07:32,418 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:07:32,418 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:07:32,418 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:07:32,418 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 01:07:32,418 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 01:07:32,418 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 01:07:32,419 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:07:32,420 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:07:32,420 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:07:32,421 [DEBUG   ] backend.tests.test_anomaly.teardown_method() :71 - 
+----------teardown_method----------
+2026-12-31 01:07:55,944 [DEBUG   ] backend.tests.test_anomaly.setup_method() :78 - 
+----------setup_method----------
+2026-12-31 01:07:55,978 [DEBUG   ] backend.tests.conftest.conn() :19 - [SETUP] 트랜잭션 시작
+2026-12-31 01:07:56,056 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:07:56,058 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:07:56,058 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:07:56,060 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:07:56,062 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:07:56,062 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:07:56,064 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:07:56,066 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:07:56,066 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:07:56,069 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:07:56,070 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:07:56,070 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:07:56,072 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:07:56,073 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:07:56,073 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:07:56,074 [DEBUG   ] backend.dao.anomaly_dao.save_event() :42 - [1] event 삽입 시작
+2026-12-31 01:07:56,074 [DEBUG   ] backend.dao.anomaly_dao.save_event() :45 - [2] event 삽입 완료
+2026-12-31 01:07:56,074 [DEBUG   ] backend.dao.anomaly_dao.save_event() :48 - [3] 처리된 행의 수:1
+2026-12-31 01:07:56,077 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:07:56,079 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:07:56,079 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:07:56,079 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 01:07:56,080 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 01:07:56,080 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 01:07:56,083 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:07:56,084 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:07:56,084 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:07:56,087 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:07:56,087 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:07:56,087 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:07:56,088 [DEBUG   ] backend.dao.anomaly_dao.save_event() :42 - [1] event 삽입 시작
+2026-12-31 01:07:56,089 [DEBUG   ] backend.dao.anomaly_dao.save_event() :45 - [2] event 삽입 완료
+2026-12-31 01:07:56,089 [DEBUG   ] backend.dao.anomaly_dao.save_event() :48 - [3] 처리된 행의 수:1
+2026-12-31 01:07:56,092 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:07:56,093 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:07:56,093 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:07:56,093 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 01:07:56,093 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 01:07:56,093 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 01:07:56,095 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:07:56,096 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:07:56,096 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:07:56,097 [DEBUG   ] backend.tests.test_anomaly.teardown_method() :71 - 
+----------teardown_method----------
+2026-12-31 01:52:41,284 [DEBUG   ] backend.tests.test_anomaly.setup_method() :78 - 
+----------setup_method----------
+2026-12-31 01:52:53,404 [DEBUG   ] backend.tests.test_anomaly.setup_method() :78 - 
+----------setup_method----------
+2026-12-31 01:52:53,508 [DEBUG   ] backend.tests.conftest.conn() :19 - [SETUP] 트랜잭션 시작
+2026-12-31 01:52:53,569 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:52:53,571 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:52:53,571 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:52:53,573 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:52:53,573 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:52:53,573 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:52:53,574 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:52:53,575 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:52:53,575 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:52:53,576 [DEBUG   ] backend.dao.anomaly_dao.save_event() :42 - [1] event 삽입 시작
+2026-12-31 01:52:53,577 [DEBUG   ] backend.dao.anomaly_dao.save_event() :45 - [2] event 삽입 완료
+2026-12-31 01:52:53,577 [DEBUG   ] backend.dao.anomaly_dao.save_event() :48 - [3] 처리된 행의 수:1
+2026-12-31 01:52:53,578 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:52:53,578 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:52:53,578 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:52:53,579 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 01:52:53,581 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 01:52:53,581 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 01:52:53,582 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:52:53,582 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:52:53,582 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:52:53,582 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 01:52:53,583 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 01:52:53,583 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 01:52:53,584 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:52:53,584 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:52:53,584 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:52:53,584 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 01:52:53,584 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 01:52:53,584 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 01:52:53,585 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:52:53,586 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:52:53,586 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:52:53,587 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:52:53,587 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:52:53,587 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:52:53,588 [DEBUG   ] backend.dao.anomaly_dao.save_event() :42 - [1] event 삽입 시작
+2026-12-31 01:52:53,588 [DEBUG   ] backend.dao.anomaly_dao.save_event() :45 - [2] event 삽입 완료
+2026-12-31 01:52:53,588 [DEBUG   ] backend.dao.anomaly_dao.save_event() :48 - [3] 처리된 행의 수:1
+2026-12-31 01:52:53,589 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:52:53,589 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:52:53,589 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:52:53,589 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 01:52:53,590 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 01:52:53,590 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 01:52:53,590 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 01:52:53,591 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 01:52:53,591 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 01:52:53,592 [DEBUG   ] backend.tests.test_anomaly.teardown_method() :71 - 
+----------teardown_method----------
+2026-12-31 13:15:09,801 [DEBUG   ] backend.tests.test_anomaly.setup_method() :78 - 
+----------setup_method----------
+2026-12-31 13:15:09,913 [DEBUG   ] backend.tests.conftest.conn() :19 - [SETUP] 트랜잭션 시작
+2026-12-31 13:15:09,981 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 13:15:09,984 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 13:15:09,984 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 13:15:09,985 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 13:15:09,985 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 13:15:09,985 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 13:15:09,986 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 13:15:09,987 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 13:15:09,987 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 13:15:09,988 [DEBUG   ] backend.dao.anomaly_dao.save_event() :42 - [1] event 삽입 시작
+2026-12-31 13:15:09,989 [DEBUG   ] backend.dao.anomaly_dao.save_event() :45 - [2] event 삽입 완료
+2026-12-31 13:15:09,989 [DEBUG   ] backend.dao.anomaly_dao.save_event() :48 - [3] 처리된 행의 수:1
+2026-12-31 13:15:09,990 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 13:15:09,991 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 13:15:09,991 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 13:15:09,991 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 13:15:09,992 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 13:15:09,992 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 13:15:09,993 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 13:15:09,994 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 13:15:09,994 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 13:15:09,994 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 13:15:09,994 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 13:15:09,994 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 13:15:09,995 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 13:15:09,995 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 13:15:09,995 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 13:15:09,995 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 13:15:09,996 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 13:15:09,996 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 13:15:09,997 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 13:15:09,997 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 13:15:09,997 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 13:15:09,998 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 13:15:09,998 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 13:15:09,998 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 13:15:09,999 [DEBUG   ] backend.dao.anomaly_dao.save_event() :42 - [1] event 삽입 시작
+2026-12-31 13:15:09,999 [DEBUG   ] backend.dao.anomaly_dao.save_event() :45 - [2] event 삽입 완료
+2026-12-31 13:15:09,999 [DEBUG   ] backend.dao.anomaly_dao.save_event() :48 - [3] 처리된 행의 수:1
+2026-12-31 13:15:10,000 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 13:15:10,001 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 13:15:10,001 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 13:15:10,001 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 13:15:10,001 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 13:15:10,001 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 13:15:10,002 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 13:15:10,003 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 13:15:10,003 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 13:15:10,004 [DEBUG   ] backend.tests.test_anomaly.teardown_method() :71 - 
+----------teardown_method----------
+2026-12-31 13:32:24,146 [DEBUG   ] backend.tests.test_anomaly.setup_method() :77 - 
+----------setup_method----------
+2026-12-31 13:32:24,243 [DEBUG   ] backend.tests.conftest.conn() :19 - [SETUP] 트랜잭션 시작
+2026-12-31 13:32:24,306 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 13:32:24,308 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 13:32:24,308 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 13:32:24,309 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 13:32:24,309 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 13:32:24,310 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 13:32:24,310 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 13:32:24,311 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 13:32:24,311 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 13:32:24,312 [DEBUG   ] backend.dao.anomaly_dao.save_event() :42 - [1] event 삽입 시작
+2026-12-31 13:32:24,313 [DEBUG   ] backend.dao.anomaly_dao.save_event() :45 - [2] event 삽입 완료
+2026-12-31 13:32:24,313 [DEBUG   ] backend.dao.anomaly_dao.save_event() :48 - [3] 처리된 행의 수:1
+2026-12-31 13:32:24,314 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 13:32:24,315 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 13:32:24,315 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 13:32:24,315 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 13:32:24,316 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 13:32:24,316 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 13:32:24,317 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 13:32:24,318 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 13:32:24,318 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 13:32:24,318 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 13:32:24,318 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 13:32:24,318 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 13:32:24,320 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 13:32:24,320 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 13:32:24,320 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 13:32:24,320 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 13:32:24,320 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 13:32:24,320 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 13:32:24,321 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 13:32:24,322 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 13:32:24,322 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 13:32:24,322 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 13:32:24,323 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 13:32:24,323 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 13:32:24,323 [DEBUG   ] backend.dao.anomaly_dao.save_event() :42 - [1] event 삽입 시작
+2026-12-31 13:32:24,324 [DEBUG   ] backend.dao.anomaly_dao.save_event() :45 - [2] event 삽입 완료
+2026-12-31 13:32:24,324 [DEBUG   ] backend.dao.anomaly_dao.save_event() :48 - [3] 처리된 행의 수:1
+2026-12-31 13:32:24,324 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 13:32:24,325 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 13:32:24,325 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 13:32:24,325 [DEBUG   ] backend.dao.anomaly_dao.update_event() :62 - [1] event 수정 시작
+2026-12-31 13:32:24,325 [DEBUG   ] backend.dao.anomaly_dao.update_event() :66 - [2] event 수정 완료
+2026-12-31 13:32:24,325 [DEBUG   ] backend.dao.anomaly_dao.update_event() :68 - [3] 처리된 행의 수:1
+2026-12-31 13:32:24,326 [DEBUG   ] backend.dao.anomaly_dao.save_score() :22 - [1] score삽입 시작
+2026-12-31 13:32:24,326 [DEBUG   ] backend.dao.anomaly_dao.save_score() :25 - [2] score삽입 완료
+2026-12-31 13:32:24,326 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [3] 처리된 행의 수:1
+2026-12-31 13:32:24,327 [DEBUG   ] backend.tests.test_anomaly.teardown_method() :70 - 
+----------teardown_method----------
+2026-12-31 16:48:30,045 [DEBUG   ] backend.tests.test_anomaly.setup_method() :77 - 
+----------setup_method----------
+2026-12-31 16:48:30,110 [DEBUG   ] backend.tests.conftest.conn() :19 - [SETUP] 트랜잭션 시작
+2026-12-31 16:48:30,177 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [1] score삽입 시작
+2026-12-31 16:48:30,179 [DEBUG   ] backend.dao.anomaly_dao.save_score() :30 - [2] score삽입 완료
+2026-12-31 16:48:30,180 [DEBUG   ] backend.dao.anomaly_dao.save_score() :33 - [3] 처리된 행의 수:1
+2026-12-31 16:48:30,182 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [1] score삽입 시작
+2026-12-31 16:48:30,183 [DEBUG   ] backend.dao.anomaly_dao.save_score() :30 - [2] score삽입 완료
+2026-12-31 16:48:30,183 [DEBUG   ] backend.dao.anomaly_dao.save_score() :33 - [3] 처리된 행의 수:1
+2026-12-31 16:48:30,185 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [1] score삽입 시작
+2026-12-31 16:48:30,186 [DEBUG   ] backend.dao.anomaly_dao.save_score() :30 - [2] score삽입 완료
+2026-12-31 16:48:30,187 [DEBUG   ] backend.dao.anomaly_dao.save_score() :33 - [3] 처리된 행의 수:1
+2026-12-31 16:48:30,188 [DEBUG   ] backend.dao.anomaly_dao.save_event() :49 - [1] event 삽입 시작
+2026-12-31 16:48:30,189 [DEBUG   ] backend.dao.anomaly_dao.save_event() :51 - [2] event 삽입 완료
+2026-12-31 16:48:30,189 [DEBUG   ] backend.dao.anomaly_dao.save_event() :54 - [3] 처리된 행의 수:1
+2026-12-31 16:48:30,190 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [1] score삽입 시작
+2026-12-31 16:48:30,191 [DEBUG   ] backend.dao.anomaly_dao.save_score() :30 - [2] score삽입 완료
+2026-12-31 16:48:30,191 [DEBUG   ] backend.dao.anomaly_dao.save_score() :33 - [3] 처리된 행의 수:1
+2026-12-31 16:48:30,191 [DEBUG   ] backend.dao.anomaly_dao.update_event() :69 - [1] event 수정 시작
+2026-12-31 16:48:30,192 [DEBUG   ] backend.dao.anomaly_dao.update_event() :71 - [2] event 수정 완료
+2026-12-31 16:48:30,192 [DEBUG   ] backend.dao.anomaly_dao.update_event() :73 - [3] 처리된 행의 수:1
+2026-12-31 16:48:30,193 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [1] score삽입 시작
+2026-12-31 16:48:30,194 [DEBUG   ] backend.dao.anomaly_dao.save_score() :30 - [2] score삽입 완료
+2026-12-31 16:48:30,194 [DEBUG   ] backend.dao.anomaly_dao.save_score() :33 - [3] 처리된 행의 수:1
+2026-12-31 16:48:30,194 [DEBUG   ] backend.dao.anomaly_dao.update_event() :69 - [1] event 수정 시작
+2026-12-31 16:48:30,194 [DEBUG   ] backend.dao.anomaly_dao.update_event() :71 - [2] event 수정 완료
+2026-12-31 16:48:30,194 [DEBUG   ] backend.dao.anomaly_dao.update_event() :73 - [3] 처리된 행의 수:1
+2026-12-31 16:48:30,195 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [1] score삽입 시작
+2026-12-31 16:48:30,195 [DEBUG   ] backend.dao.anomaly_dao.save_score() :30 - [2] score삽입 완료
+2026-12-31 16:48:30,195 [DEBUG   ] backend.dao.anomaly_dao.save_score() :33 - [3] 처리된 행의 수:1
+2026-12-31 16:48:30,195 [DEBUG   ] backend.dao.anomaly_dao.update_event() :69 - [1] event 수정 시작
+2026-12-31 16:48:30,196 [DEBUG   ] backend.dao.anomaly_dao.update_event() :71 - [2] event 수정 완료
+2026-12-31 16:48:30,196 [DEBUG   ] backend.dao.anomaly_dao.update_event() :73 - [3] 처리된 행의 수:1
+2026-12-31 16:48:30,197 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [1] score삽입 시작
+2026-12-31 16:48:30,197 [DEBUG   ] backend.dao.anomaly_dao.save_score() :30 - [2] score삽입 완료
+2026-12-31 16:48:30,197 [DEBUG   ] backend.dao.anomaly_dao.save_score() :33 - [3] 처리된 행의 수:1
+2026-12-31 16:48:30,198 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [1] score삽입 시작
+2026-12-31 16:48:30,198 [DEBUG   ] backend.dao.anomaly_dao.save_score() :30 - [2] score삽입 완료
+2026-12-31 16:48:30,198 [DEBUG   ] backend.dao.anomaly_dao.save_score() :33 - [3] 처리된 행의 수:1
+2026-12-31 16:48:30,198 [DEBUG   ] backend.dao.anomaly_dao.save_event() :49 - [1] event 삽입 시작
+2026-12-31 16:48:30,199 [DEBUG   ] backend.dao.anomaly_dao.save_event() :51 - [2] event 삽입 완료
+2026-12-31 16:48:30,199 [DEBUG   ] backend.dao.anomaly_dao.save_event() :54 - [3] 처리된 행의 수:1
+2026-12-31 16:48:30,200 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [1] score삽입 시작
+2026-12-31 16:48:30,200 [DEBUG   ] backend.dao.anomaly_dao.save_score() :30 - [2] score삽입 완료
+2026-12-31 16:48:30,200 [DEBUG   ] backend.dao.anomaly_dao.save_score() :33 - [3] 처리된 행의 수:1
+2026-12-31 16:48:30,200 [DEBUG   ] backend.dao.anomaly_dao.update_event() :69 - [1] event 수정 시작
+2026-12-31 16:48:30,200 [DEBUG   ] backend.dao.anomaly_dao.update_event() :71 - [2] event 수정 완료
+2026-12-31 16:48:30,200 [DEBUG   ] backend.dao.anomaly_dao.update_event() :73 - [3] 처리된 행의 수:1
+2026-12-31 16:48:30,201 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [1] score삽입 시작
+2026-12-31 16:48:30,201 [DEBUG   ] backend.dao.anomaly_dao.save_score() :30 - [2] score삽입 완료
+2026-12-31 16:48:30,202 [DEBUG   ] backend.dao.anomaly_dao.save_score() :33 - [3] 처리된 행의 수:1
+2026-12-31 16:48:30,203 [DEBUG   ] backend.tests.test_anomaly.teardown_method() :70 - 
+----------teardown_method----------
+2026-12-31 16:48:48,460 [DEBUG   ] backend.tests.test_anomaly.setup_method() :77 - 
+----------setup_method----------
+2026-12-31 16:48:48,494 [DEBUG   ] backend.tests.conftest.conn() :19 - [SETUP] 트랜잭션 시작
+2026-12-31 16:48:48,537 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [1] score삽입 시작
+2026-12-31 16:48:48,539 [DEBUG   ] backend.dao.anomaly_dao.save_score() :31 - [2] score삽입 완료
+2026-12-31 16:48:48,540 [DEBUG   ] backend.dao.anomaly_dao.save_score() :34 - [3] 처리된 행의 수:1
+2026-12-31 16:48:48,541 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [1] score삽입 시작
+2026-12-31 16:48:48,541 [DEBUG   ] backend.dao.anomaly_dao.save_score() :31 - [2] score삽입 완료
+2026-12-31 16:48:48,541 [DEBUG   ] backend.dao.anomaly_dao.save_score() :34 - [3] 처리된 행의 수:1
+2026-12-31 16:48:48,542 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [1] score삽입 시작
+2026-12-31 16:48:48,542 [DEBUG   ] backend.dao.anomaly_dao.save_score() :31 - [2] score삽입 완료
+2026-12-31 16:48:48,542 [DEBUG   ] backend.dao.anomaly_dao.save_score() :34 - [3] 처리된 행의 수:1
+2026-12-31 16:48:48,543 [DEBUG   ] backend.dao.anomaly_dao.save_event() :50 - [1] event 삽입 시작
+2026-12-31 16:48:48,543 [DEBUG   ] backend.dao.anomaly_dao.save_event() :53 - [2] event 삽입 완료
+2026-12-31 16:48:48,543 [DEBUG   ] backend.dao.anomaly_dao.save_event() :56 - [3] 처리된 행의 수:1
+2026-12-31 16:48:48,544 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [1] score삽입 시작
+2026-12-31 16:48:48,545 [DEBUG   ] backend.dao.anomaly_dao.save_score() :31 - [2] score삽입 완료
+2026-12-31 16:48:48,545 [DEBUG   ] backend.dao.anomaly_dao.save_score() :34 - [3] 처리된 행의 수:1
+2026-12-31 16:48:48,545 [DEBUG   ] backend.dao.anomaly_dao.update_event() :71 - [1] event 수정 시작
+2026-12-31 16:48:48,545 [DEBUG   ] backend.dao.anomaly_dao.update_event() :75 - [2] event 수정 완료
+2026-12-31 16:48:48,545 [DEBUG   ] backend.dao.anomaly_dao.update_event() :77 - [3] 처리된 행의 수:1
+2026-12-31 16:48:48,546 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [1] score삽입 시작
+2026-12-31 16:48:48,547 [DEBUG   ] backend.dao.anomaly_dao.save_score() :31 - [2] score삽입 완료
+2026-12-31 16:48:48,547 [DEBUG   ] backend.dao.anomaly_dao.save_score() :34 - [3] 처리된 행의 수:1
+2026-12-31 16:48:48,547 [DEBUG   ] backend.dao.anomaly_dao.update_event() :71 - [1] event 수정 시작
+2026-12-31 16:48:48,547 [DEBUG   ] backend.dao.anomaly_dao.update_event() :75 - [2] event 수정 완료
+2026-12-31 16:48:48,547 [DEBUG   ] backend.dao.anomaly_dao.update_event() :77 - [3] 처리된 행의 수:1
+2026-12-31 16:48:48,548 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [1] score삽입 시작
+2026-12-31 16:48:48,548 [DEBUG   ] backend.dao.anomaly_dao.save_score() :31 - [2] score삽입 완료
+2026-12-31 16:48:48,548 [DEBUG   ] backend.dao.anomaly_dao.save_score() :34 - [3] 처리된 행의 수:1
+2026-12-31 16:48:48,548 [DEBUG   ] backend.dao.anomaly_dao.update_event() :71 - [1] event 수정 시작
+2026-12-31 16:48:48,549 [DEBUG   ] backend.dao.anomaly_dao.update_event() :75 - [2] event 수정 완료
+2026-12-31 16:48:48,549 [DEBUG   ] backend.dao.anomaly_dao.update_event() :77 - [3] 처리된 행의 수:1
+2026-12-31 16:48:48,550 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [1] score삽입 시작
+2026-12-31 16:48:48,550 [DEBUG   ] backend.dao.anomaly_dao.save_score() :31 - [2] score삽입 완료
+2026-12-31 16:48:48,550 [DEBUG   ] backend.dao.anomaly_dao.save_score() :34 - [3] 처리된 행의 수:1
+2026-12-31 16:48:48,551 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [1] score삽입 시작
+2026-12-31 16:48:48,551 [DEBUG   ] backend.dao.anomaly_dao.save_score() :31 - [2] score삽입 완료
+2026-12-31 16:48:48,551 [DEBUG   ] backend.dao.anomaly_dao.save_score() :34 - [3] 처리된 행의 수:1
+2026-12-31 16:48:48,551 [DEBUG   ] backend.dao.anomaly_dao.save_event() :50 - [1] event 삽입 시작
+2026-12-31 16:48:48,552 [DEBUG   ] backend.dao.anomaly_dao.save_event() :53 - [2] event 삽입 완료
+2026-12-31 16:48:48,552 [DEBUG   ] backend.dao.anomaly_dao.save_event() :56 - [3] 처리된 행의 수:1
+2026-12-31 16:48:48,553 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [1] score삽입 시작
+2026-12-31 16:48:48,553 [DEBUG   ] backend.dao.anomaly_dao.save_score() :31 - [2] score삽입 완료
+2026-12-31 16:48:48,553 [DEBUG   ] backend.dao.anomaly_dao.save_score() :34 - [3] 처리된 행의 수:1
+2026-12-31 16:48:48,553 [DEBUG   ] backend.dao.anomaly_dao.update_event() :71 - [1] event 수정 시작
+2026-12-31 16:48:48,553 [DEBUG   ] backend.dao.anomaly_dao.update_event() :75 - [2] event 수정 완료
+2026-12-31 16:48:48,553 [DEBUG   ] backend.dao.anomaly_dao.update_event() :77 - [3] 처리된 행의 수:1
+2026-12-31 16:48:48,554 [DEBUG   ] backend.dao.anomaly_dao.save_score() :28 - [1] score삽입 시작
+2026-12-31 16:48:48,554 [DEBUG   ] backend.dao.anomaly_dao.save_score() :31 - [2] score삽입 완료
+2026-12-31 16:48:48,554 [DEBUG   ] backend.dao.anomaly_dao.save_score() :34 - [3] 처리된 행의 수:1
+2026-12-31 16:48:48,555 [DEBUG   ] backend.tests.test_anomaly.teardown_method() :70 - 
+----------teardown_method----------
